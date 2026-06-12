@@ -1,0 +1,6 @@
+{
+  "name": "Remix: CréaCom Portfolio — Clément Alognikou",
+  "description": "Un système de design de portfolio épuré, moderne et visuellement raffiné qui équilibre professionnalisme et créativité artistique.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
