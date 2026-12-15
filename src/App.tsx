@@ -325,6 +325,12 @@ const Navbar = () => {
               {item}
             </a>
           ))}
+          <a
+            href="/video-ia/"
+            className="text-brand-accent hover:text-brand-white-warm transition-colors font-sans text-sm"
+          >
+            Vidéo Pro IA
+          </a>
         </nav>
 
         <div className="w-[180px] flex justify-end items-center gap-6">
@@ -361,6 +367,9 @@ const Navbar = () => {
                   {item}
                 </a>
               ))}
+              <a href="/video-ia/" className="text-display-md text-brand-accent">
+                Vidéo Pro IA
+              </a>
               <BrandButton label="Contact" variant="accent" className="mt-8 mx-auto" href="#temoignages" onClick={() => setIsMenuOpen(false)} />
             </div>
             <button 

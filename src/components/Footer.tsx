@@ -48,6 +48,12 @@ export const Footer = () => (
                   {item}
                 </a>
               ))}
+              <a
+                href="/video-ia/"
+                className="text-brand-accent hover:text-brand-white-warm transition-colors font-sans text-[16px] w-fit"
+              >
+                Vidéo Pro IA
+              </a>
             </nav>
           </div>
         </div>
