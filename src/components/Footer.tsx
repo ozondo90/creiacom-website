@@ -1,9 +1,9 @@
-import { Twitter, Facebook, Instagram, Youtube } from 'lucide-react';
 import { PHONE_DISPLAY, PHONE_LINK, PROJECT_LINK } from '../shared/contact';
 
 // Shared footer (homepage and Vidéo Pro IA page), texts from the
 // "Pied de page" block of the cahier Vidéo Pro IA.
-// The e-mail address comes back once CRéiACOM provides it.
+// The e-mail address, the social links and the legal pages come back once
+// CRéiACOM provides real destinations for them (cahier vidéo, « Liens vides »).
 
 const FooterLabel = ({ children }: { children: string }) => (
   <span className="block font-mono text-[10px] text-brand-text-secondary/60 uppercase tracking-widest">{children}</span>
@@ -27,26 +27,10 @@ export const Footer = () => (
           <a href="/" className="font-display font-bold text-[28px] tracking-[0.08em] text-brand-white-warm mb-6">
             CR{'{'}<span className="text-brand-accent lowercase">éi</span>{'}'}ACOM
           </a>
-          <p className="text-brand-text-secondary text-sm leading-relaxed mb-10 font-sans font-light max-w-md">
+          <p className="text-brand-text-secondary text-sm leading-relaxed font-sans font-light max-w-md">
             Élever les marques par un design audacieux. Studio spécialisé en identité visuelle et en contenu digital.
           </p>
 
-          <div className="mt-auto">
-            <div className="mb-4">
-              <FooterLabel>Réseaux sociaux</FooterLabel>
-            </div>
-            <div className="flex gap-3">
-              {[Twitter, Facebook, Instagram, Youtube].map((Icon, i) => (
-                <a
-                  key={i}
-                  href="#"
-                  className="w-10 h-10 rounded-full bg-brand-white-warm/5 border border-brand-white-warm/10 flex items-center justify-center text-brand-white-warm hover:bg-brand-accent hover:border-brand-accent transition-all duration-300"
-                >
-                  <Icon className="w-4 h-4" />
-                </a>
-              ))}
-            </div>
-          </div>
         </div>
 
         {/* Column 2 — Navigation (Narrow / Middle) */}
@@ -132,16 +116,7 @@ export const Footer = () => (
 
     {/* ZONE 3 — Bottom bar */}
     <div className="container-custom pt-8 border-t border-brand-white-warm/5">
-      <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-        <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 md:contents order-1">
-          <a href="#" className="text-brand-text-secondary/40 hover:text-brand-white-warm transition-colors font-mono text-[10px] uppercase tracking-widest md:order-1">
-            Privacy Policy
-          </a>
-          <a href="#" className="text-brand-text-secondary/40 hover:text-brand-white-warm transition-colors font-mono text-[10px] uppercase tracking-widest md:order-3">
-            Terms & Conditions
-          </a>
-        </div>
-
+      <div className="flex justify-center">
         <p className="text-brand-text-secondary/40 font-mono text-[10px] tracking-widest font-medium order-2 md:order-2">
           © 2026 CRéiACOM. Tous droits réservés.
         </p>

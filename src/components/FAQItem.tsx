@@ -6,12 +6,15 @@ interface FAQItemProps {
   item: { question: string; answer: React.ReactNode };
   isOpen: boolean;
   onToggle: () => void;
+  /** Sales page (cahier vidéo, section 7): 16 px answers, darker text. */
+  readable?: boolean;
 }
 
 export const FAQItem: React.FC<FAQItemProps> = ({ 
   item, 
   isOpen, 
-  onToggle 
+  onToggle,
+  readable = false
 }) => {
   return (
     <div className={`
@@ -43,7 +46,7 @@ export const FAQItem: React.FC<FAQItemProps> = ({
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
             className="overflow-hidden"
           >
-            <div className="p-6 sm:px-8 pt-0 pb-8 text-brand-primary/60 font-sans font-light leading-relaxed text-[14px]">
+            <div className={`p-6 sm:px-8 pt-0 pb-8 font-sans font-light leading-relaxed ${readable ? 'text-brand-primary/75 text-[16px]' : 'text-brand-primary/60 text-[14px]'}`}>
               {item.answer}
             </div>
           </motion.div>

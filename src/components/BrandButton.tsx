@@ -12,7 +12,8 @@ export const BrandButton = ({
   onClick,
   icon: Icon = ArrowRight,
   fullWidth = false,
-  external = false
+  external = false,
+  readable = false
 }: {
   label: string; 
   variant?: 'primary' | 'accent' | 'white'; 
@@ -26,6 +27,8 @@ export const BrandButton = ({
   fullWidth?: boolean;
   /** Open in a new tab (e.g. WhatsApp links) */
   external?: boolean;
+  /** Sales page (cahier vidéo, section 7): 13 px minimum, may wrap on phones. */
+  readable?: boolean;
 }) => {
   const isPrimary = variant === 'primary';
   const isAccent = variant === 'accent';
@@ -57,8 +60,11 @@ export const BrandButton = ({
       onClick={onClick}
       className={`
         relative ${fullWidth ? 'flex w-full justify-between items-center' : 'inline-flex items-center'} shadow-xl
-        ${isSmall ? 'gap-2 sm:gap-3 px-4 sm:px-5 py-2 text-[10px] sm:text-[11px]' : isMedium ? 'gap-3 sm:gap-4 px-5 sm:px-6 py-3 text-[11px] sm:text-[12px]' : 'gap-4 sm:gap-5 px-6 sm:px-7 py-4 text-[12px] sm:text-[13px]'}
-        rounded-full font-sans font-bold uppercase tracking-[0.1em] whitespace-nowrap
+        ${isSmall ? 'gap-2 sm:gap-3 px-4 sm:px-5 py-2' : isMedium ? 'gap-3 sm:gap-4 px-5 sm:px-6 py-3' : 'gap-4 sm:gap-5 px-6 sm:px-7 py-4'}
+        ${readable
+          ? (isLarge ? 'text-[13px] sm:text-[14px]' : 'text-[13px]')
+          : (isSmall ? 'text-[10px] sm:text-[11px]' : isMedium ? 'text-[11px] sm:text-[12px]' : 'text-[12px] sm:text-[13px]')}
+        rounded-full font-sans font-bold uppercase ${readable ? 'tracking-[0.08em] text-left leading-tight whitespace-normal sm:whitespace-nowrap' : 'tracking-[0.1em] whitespace-nowrap'}
         transition-all duration-300 group
         ${bgClass} ${textClass}
         ${className}
