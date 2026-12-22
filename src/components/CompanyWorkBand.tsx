@@ -1,19 +1,30 @@
 import { motion } from 'motion/react';
 import { Plus } from 'lucide-react';
 
-// Shared by the homepage and the Vidéo Pro IA page (same title and names in
-// both cahiers). Always write "Resto Bar Chez Grand P" in full.
+// Shared by the homepage and the sales page. Client list supplied by
+// CRéiACOM on 22/12/2026. Always write "Resto Bar Chez Grand P" in full.
 const COMPANIES = [
-  "Cédimex",
-  "Resto Bar Chez Grand P",
-  "BecomePro (Content Banger Machine)",
-  "Complexe Scolaire Samuel et Timothée",
-  "Resto Bar Poponon",
-  "Bar Sodok Resto",
+  "Pharma5",
+  "Sicma & Associé",
   "Klean Max",
+  "Complexe scolaire Samuel et Timothée du Gabon",
+  "SMS Consulting Gabon",
+  "Lyls Global Management Gabon",
+  "BecomePro",
+  "Resto Bar Chez Grand P",
+  "Bar Resto Sodok",
   "Tokannu",
-  "la Gab",
-  "OMOA"
+  "LB Cosmetic",
+  "Axe one",
+  "Centre de Formation La Douceur de l’Eternel",
+  "Faoinov",
+  "Boulangerie Saint-Luc",
+  "Centre Azonmagnon-Azontchekogbo",
+  "DBT Eco",
+  "Cedimex",
+  "Confort du millénaire",
+  "Base Atofos Bénin",
+  "TTS"
 ];
 
 export interface BandStat {
@@ -37,7 +48,7 @@ export const CompanyWorkBand = ({ stats }: { stats?: BandStat[] }) => {
         <motion.div
           className="flex whitespace-nowrap items-center"
           animate={{ x: ["0%", "-50%"] }}
-          transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
+          transition={{ duration: 85, repeat: Infinity, ease: "linear" }}
         >
           {[...Array(2)].map((_, i) => (
             // The second copy only exists for the loop effect: hidden from screen readers.
