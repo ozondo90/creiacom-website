@@ -30,7 +30,7 @@ import { FAQItem } from './components/FAQItem';
 import { CompanyWorkBand } from './components/CompanyWorkBand';
 import { Footer } from './components/Footer';
 import { PROJECT_LINK, whatsappLink } from './shared/contact';
-import { cldSrcSet } from './shared/cloudinary';
+import { cldPoster, cldSrcSet, cldVideo } from './shared/cloudinary';
 
 // --- Types ---
 
@@ -1269,10 +1269,11 @@ const Halo = () => (
   </div>
 );
 
-// Cédimex spot: the demo video of the featured offer. The poster is a frame
-// taken from the video by Cloudinary (so_2 = image at 2 seconds).
-const DEMO_VIDEO = 'https://res.cloudinary.com/dh9lweo5j/video/upload/v1797851283/Cedimex_spot_16x9_v5_ldow5k.mp4';
-const DEMO_POSTER = 'https://res.cloudinary.com/dh9lweo5j/video/upload/so_2/v1797851283/Cedimex_spot_16x9_v5_ldow5k.jpg';
+// Demo video of the featured offer (same as the hero of the sales page),
+// compressed for the web; the poster is the frame at 2 seconds.
+const DEMO_SOURCE = 'https://res.cloudinary.com/dh9lweo5j/video/upload/v1797974151/CReiACOM_GoogleAds_Video3_16x9_v2_Plus229_ffh1p5.mp4';
+const DEMO_VIDEO = cldVideo(DEMO_SOURCE);
+const DEMO_POSTER = cldPoster(DEMO_SOURCE, 2);
 
 const FeaturedOffer = () => {
   const [playing, setPlaying] = useState(false);
@@ -1308,12 +1309,12 @@ const FeaturedOffer = () => {
             {playing ? (
               <video src={DEMO_VIDEO} poster={DEMO_POSTER} controls autoPlay playsInline className="w-full h-full object-contain" />
             ) : (
-              <button type="button" onClick={() => setPlaying(true)} className="group absolute inset-0 w-full h-full" aria-label="Lire la vidéo publicitaire Cédimex">
+              <button type="button" onClick={() => setPlaying(true)} className="group absolute inset-0 w-full h-full" aria-label="Lire la vidéo publicitaire CRéiACOM">
                 <img
                   src={DEMO_POSTER}
                   srcSet={cldSrcSet(DEMO_POSTER)}
                   sizes="(min-width: 1024px) 50vw, 100vw"
-                  alt="Vidéo publicitaire pour Cédimex"
+                  alt="Vidéo publicitaire CRéiACOM : sites web et applications"
                   loading="lazy"
                   className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />

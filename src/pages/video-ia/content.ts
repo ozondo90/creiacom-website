@@ -7,16 +7,12 @@
 // =============================================================================
 
 import { whatsappLink } from '../../shared/contact';
+import { cldPoster, cldVideo } from '../../shared/cloudinary';
 
 export { whatsappLink } from '../../shared/contact';
 
 // Rule from CRéiACOM (22/12/2026): do not talk about AI on the site, visitors
 // are less interested when they know a video is edited with AI.
-
-// Cédimex ad spot (16:9). The poster is a frame taken from the video by
-// Cloudinary (so_2 = image at 2 seconds).
-const CEDIMEX_VIDEO = 'https://res.cloudinary.com/dh9lweo5j/video/upload/v1797851283/Cedimex_spot_16x9_v5_ldow5k.mp4';
-const CEDIMEX_POSTER = 'https://res.cloudinary.com/dh9lweo5j/video/upload/so_2/v1797851283/Cedimex_spot_16x9_v5_ldow5k.jpg';
 
 /** Figures under the client band (wording of this page in the cahier). */
 export const VIDEO_STATS = [
@@ -53,16 +49,38 @@ export interface VideoItem {
   video?: string;
 }
 
-export const SHOWREEL: VideoItem = {
-  title: 'Spot publicitaire Cédimex',
-  sector: 'Imprimerie',
-  client: 'Cédimex',
-  poster: CEDIMEX_POSTER,
-  video: CEDIMEX_VIDEO,
-};
+const V = 'https://res.cloudinary.com/dh9lweo5j/video/upload';
 
-// Add the next videos here as CRéiACOM sends them (one per client).
-export const DEMOS: VideoItem[] = [SHOWREEL].filter((d) => !!d.video);
+/** One demo video: the source file, and the second its poster image is taken at. */
+const video = (title: string, sector: string, client: string, file: string, posterSecond = 2): VideoItem => ({
+  title,
+  sector,
+  client,
+  poster: cldPoster(`${V}/${file}`, posterSecond),
+  video: cldVideo(`${V}/${file}`),
+});
+
+const CREIACOM_WEB = video(
+  'Spot CRéiACOM : sites web et applications',
+  'Sites web',
+  'CRéiACOM',
+  'v1797974151/CReiACOM_GoogleAds_Video3_16x9_v2_Plus229_ffh1p5.mp4',
+);
+
+/** Video of the hero (also used on the homepage, « Notre offre phare »). */
+export const SHOWREEL: VideoItem = CREIACOM_WEB;
+
+// Examples section, in the order given by CRéiACOM (22/12/2026).
+// Add the next videos here; the sector filters follow automatically.
+export const DEMOS: VideoItem[] = [
+  video('Spot publicitaire Cédimex', 'Imprimerie', 'Cédimex', 'v1797851283/Cedimex_spot_16x9_v5_ldow5k.mp4'),
+  CREIACOM_WEB,
+  video('Spot BecomePro (Content Banger Machine)', 'Création de contenu', 'BecomePro', 'v1797974368/ContentBangerMachine_spot1_16x9_web_khdiwv.mp4'),
+  video('Spot Resto Bar Chez Grand P', 'Restaurant', 'Resto Bar Chez Grand P', 'v1797974368/ChezGrandP_spot_16x9_web_jewywm.mp4'),
+  video('Spot Imprimerie 3D : « On efface tout »', 'Imprimerie', 'Imprimerie 3D', 'v1797974410/Imprimerie_3D_-_Spot_1_On_efface_tout_-_16x9_fslmxm.mp4', 6),
+  video('Spot CRéiACOM : vendeuse de pagnes', 'Boutique', 'CRéiACOM', 'v1797974423/CReiACOM_GoogleAds_Video2_16x9_v14_Plus229_kkh9ip.mp4'),
+  video('Spot Divine Press', 'Imprimerie', 'Divine Press', 'v1797974448/DivinePress_spot_16x9_v7_web_mcmkje.mp4'),
+].filter((d) => !!d.video);
 
 /** Alt text required by the cahier: « Vidéo publicitaire pour [secteur] — [client] ». */
 export const demoAlt = (d: VideoItem) => `Vidéo publicitaire pour ${d.sector.toLowerCase()} — ${d.client}`;
