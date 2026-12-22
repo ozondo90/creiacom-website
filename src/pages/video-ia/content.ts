@@ -91,7 +91,7 @@ export interface Testimonial {
 
 export const TESTIMONIALS = {
   title: 'Ils ont choisi la vidéo publicitaire CRéiACOM',
-  // Same testimonials as on the homepage (cahier). BecomePro: text to come.
+  // Resto Bar Chez Grand P and Cédimex: same as on the homepage.
   items: [
     {
       company: 'Resto Bar Chez Grand P',
@@ -102,6 +102,21 @@ export const TESTIMONIALS = {
       company: 'Cédimex',
       name: '',
       text: 'Notre spot publicitaire a été livré rapidement, avec un rendu professionnel. Le script nous a été soumis avant la création, ce qui nous a rassurés.',
+    },
+    {
+      company: 'Divine Press',
+      name: '',
+      text: 'Notre vidéo publicitaire présente nos services d’impression de façon claire et moderne. Nous la partageons sur nos statuts WhatsApp et elle nous amène de nouvelles demandes.',
+    },
+    {
+      company: 'BecomePro (Content Banger Machine)',
+      name: '',
+      text: 'Le script était bien pensé et la vidéo retient l’attention dès les premières secondes. Exactement ce qu’il nous fallait pour nos réseaux sociaux.',
+    },
+    {
+      company: 'Imprimerie 3D',
+      name: '',
+      text: 'Nous avons simplement envoyé nos photos et notre logo. Quelques jours plus tard, nous avions une vidéo professionnelle, sans aucun tournage.',
     },
   ] as Testimonial[],
 };
