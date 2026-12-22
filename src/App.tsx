@@ -20,7 +20,8 @@ import {
   Twitter,
   Facebook,
   Music2,
-  Youtube
+  Youtube,
+  Play
 } from 'lucide-react';
 import { HeroSlider } from './components/HeroSlider';
 import { Loader } from './components/Loader';
@@ -28,6 +29,7 @@ import { BrandButton } from './components/BrandButton';
 import { FAQItem } from './components/FAQItem';
 import { CompanyWorkBand } from './components/CompanyWorkBand';
 import { Footer } from './components/Footer';
+import { PROJECT_LINK } from './shared/contact';
 
 // --- Types ---
 
@@ -66,7 +68,7 @@ const PROJECTS: Project[] = [
   {
     id: 1,
     title: "Resto Bar Chez Grand P",
-    category: "Identité Visuelle • Branding",
+    category: "Identité visuelle",
     image: `${CLD}/v1797844569/hero-restobar-1-ordinateur-1920x1080_eh73qe.webp`,
     discipline: 'branding',
     description: "Création de l'identité visuelle complète du Resto Bar Chez Grand P, du logo jusqu'aux supports du quotidien.",
@@ -79,7 +81,7 @@ const PROJECTS: Project[] = [
   {
     id: 2,
     title: "Nafixa",
-    category: "Identité & Web Design • 2025",
+    category: "Identité visuelle et web design • 2025",
     image: `${CLD}/v1797851201/brand-identity-nafixa-2025_ywul79.jpg`,
     discipline: 'branding',
     description: "Identité visuelle et design de la vitrine en ligne de Nafixa, marque d'appareils de soins personnels.",
@@ -93,7 +95,7 @@ const PROJECTS: Project[] = [
   {
     id: 3,
     title: "La GAB",
-    category: "Gadgets Personnalisés • 2025",
+    category: "Gadgets personnalisés • 2025",
     image: `${CLD}/v1797851209/gadgets-gab-2025_itw9os.jpg`,
     discipline: 'gadgets',
     description: "Conception d'une gamme de gadgets personnalisés pour La Générale des Assurances du Bénin.",
@@ -102,12 +104,12 @@ const PROJECTS: Project[] = [
     results: "Des objets que l'on garde et que l'on utilise chaque jour, qui font voyager la marque GAB au bureau, dans la rue et lors des événements.",
     client: "La Générale des Assurances du Bénin",
     date: "2025",
-    services: ["Goodies", "Objets publicitaires", "Textile", "Mockups"]
+    services: ["Objets promotionnels", "Objets publicitaires", "Textile", "Maquettes"]
   },
   {
     id: 4,
     title: "AGS Gadgets",
-    category: "Gadgets Personnalisés • 2023",
+    category: "Gadgets personnalisés • 2023",
     image: `${CLD}/v1797851207/gadgets-ags-2023-v2_qbec5a.jpg`,
     discipline: 'gadgets',
     description: "Gadgets et supports événementiels personnalisés pour Ashley Global & Services.",
@@ -116,17 +118,17 @@ const PROJECTS: Project[] = [
     results: "Une marque reconnaissable d'un seul coup d'œil, du stand événementiel jusqu'aux objets du quotidien.",
     client: "Ashley Global & Services",
     date: "2023",
-    services: ["Goodies", "Supports événementiels", "Textile", "Objets publicitaires"]
+    services: ["Objets promotionnels", "Supports événementiels", "Textile", "Objets publicitaires"]
   }
 ];
 
 const SERVICES: Service[] = [
   {
     id: 'branding',
-    name: 'Identité Visuelle & Branding',
+    name: 'Identité visuelle et image de marque',
     number: '01',
     description: 'Nous concevons des systèmes d\'identité qui ne se contentent pas d\'être beaux. Ils sont construits pour durer et pour refléter l\'essence même de votre vision.',
-    tags: ['Logo créa', 'Charte graphique', 'Créa social media', 'Rebranding'],
+    tags: ['Création de logo', 'Charte graphique', 'Visuels pour réseaux sociaux', 'Refonte de marque'],
     images: [
       'https://res.cloudinary.com/dh9lweo5j/image/upload/v1797844569/hero-restobar-2-ordinateur-1920x1080_lmp2hb.webp',
       'https://res.cloudinary.com/dh9lweo5j/image/upload/v1797844569/hero-restobar-1-ordinateur-1920x1080_eh73qe.webp'
@@ -134,10 +136,10 @@ const SERVICES: Service[] = [
   },
   {
     id: 'gadgets',
-    name: 'Gadgets Premium Personnalisés',
+    name: 'Gadgets premium personnalisés',
     number: '02',
     description: 'Transformez des objets du quotidien en ambassadeurs de votre marque. Chaque gadget est pensé comme une pièce de design unique et désirable.',
-    tags: ['Design packaging', 'Goodies', 'Objets publicitaires', 'Mockups'],
+    tags: ['Design d\'emballage', 'Objets promotionnels', 'Objets publicitaires', 'Maquettes'],
     images: [
       'https://res.cloudinary.com/dh9lweo5j/image/upload/v1797844569/hero-creiacom-ordinateur-1920x1080_jbj12c.webp',
       'https://res.cloudinary.com/dh9lweo5j/image/upload/v1797851199/apercu-galerie_b9bg3g.jpg'
@@ -145,10 +147,10 @@ const SERVICES: Service[] = [
   },
   {
     id: 'ugc',
-    name: 'Contenu UGC à Fort Impact',
+    name: 'Contenu UGC à fort impact',
     number: '03',
-    description: 'Le storytelling qui connecte. Nous créons des vidéos qui retiennent l\'attention et transforment l\'engagement en action concrète.',
-    tags: ['Vidéos TikTok', 'Instagram Reels', 'Intégration de sous-titres'],
+    description: 'Des histoires qui connectent. Nous créons des vidéos qui retiennent l\'attention et transforment l\'engagement en action concrète.',
+    tags: ['Vidéos TikTok', 'Instagram Reels', 'Sous-titrage'],
     images: [
       'https://res.cloudinary.com/dh9lweo5j/image/upload/v1797844570/hero-portrait-original-4k_dxqbrf.jpg',
       'https://res.cloudinary.com/dh9lweo5j/image/upload/v1797927372/hero-groupe-ordinateur-1920x1080_kxbdik.webp'
@@ -156,10 +158,10 @@ const SERVICES: Service[] = [
   },
   {
     id: 'textile-design',
-    name: 'Conception Textile',
+    name: 'Conception textile',
     number: '04',
     description: 'Création de motifs uniques et designs textiles innovants. De la conception sur-mesure à la production pour vos collections et supports textiles.',
-    tags: ['Design t-shirts', 'Création motifs', 'Impression pagne', 'Hoodies'],
+    tags: ['Création de t-shirts', 'Création de motifs', 'Impression sur pagne', 'Sweats à capuche'],
     images: [
       'https://res.cloudinary.com/dh9lweo5j/image/upload/v1797850494/hero-textile-ordinateur-1920x1080_ug8p5u.webp',
       'https://res.cloudinary.com/dh9lweo5j/image/upload/v1797931579/hero-textile-4panneaux-mobile-1080x1350_ujzb4g.webp'
@@ -207,11 +209,11 @@ const FAQ_ITEMS = [
   },
   {
     question: "Combien de temps faut-il pour créer une identité visuelle complète ?",
-    answer: "Généralement, une identité visuelle complète prend entre 2 à 4 semaines, selon la complexité du projet et la réactivité des échanges."
+    answer: "Généralement, une identité visuelle complète prend entre 2 et 4 semaines, selon la complexité du projet et la réactivité des échanges."
   },
   {
     question: "Est-ce que je peux commander un seul service ou dois-je prendre un pack complet ?",
-    answer: "Absolument. Vous pouvez choisir un service spécifique comme la création de logo ou un pack complet de branding selon vos besoins actuels."
+    answer: "Absolument. Vous pouvez choisir un service spécifique comme la création de logo ou une offre complète d'identité visuelle selon vos besoins actuels."
   },
   {
     question: "Combien de modifications sont incluses dans une prestation ?",
@@ -219,7 +221,7 @@ const FAQ_ITEMS = [
   },
   {
     question: "Est-ce que vous travaillez avec des particuliers ou uniquement des entreprises ?",
-    answer: "Nous travaillons principalement avec des entreprises (TPE, PME, Startups) et des créateurs, mais nous acceptons aussi des projets de particuliers selon le besoin."
+    answer: "Nous travaillons principalement avec des entreprises (TPE, PME, start-up) et des créateurs, mais nous acceptons aussi des projets de particuliers selon le besoin."
   },
   {
     question: "Quels fichiers vais-je recevoir à la livraison ?",
@@ -231,7 +233,7 @@ const FAQ_ITEMS = [
   },
   {
     question: "Comment se passe le paiement ?",
-    answer: "Le paiement s'effectue généralement en deux étapes : un acompte de 50% au lancement et le solde à la livraison finale des fichiers."
+    answer: "Le paiement s'effectue généralement en deux étapes : un acompte de 50 % au lancement et le solde à la livraison finale des fichiers."
   }
 ];
 
@@ -265,7 +267,7 @@ const TrustBadge = () => {
         ))}
       </div>
       <span className="font-sans text-[10.5px] sm:text-[13px] text-brand-white-warm/80 font-medium tracking-tight whitespace-nowrap">
-        <span className="text-brand-accent">+100</span> business me font confiance
+        <span className="text-brand-accent">+100</span> entreprises nous font confiance
       </span>
     </div>
   );
@@ -297,7 +299,7 @@ const Navbar = () => {
         </div>
 
         <nav className="hidden lg:flex flex-1 justify-center items-center gap-12">
-          {['Portfolio', 'À Propos', 'Services', 'Processus', 'FAQ'].map((item) => (
+          {['Portfolio', 'À propos', 'Services', 'Processus', 'FAQ'].map((item) => (
             <a 
               key={item} 
               href={`#${item.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, '-')}`}
@@ -316,7 +318,7 @@ const Navbar = () => {
 
         <div className="w-[180px] flex justify-end items-center gap-6">
           <div className="hidden lg:block">
-            <BrandButton label="Contact" variant="accent" href="#temoignages" />
+            <BrandButton label="Contact" variant="accent" href={PROJECT_LINK} external icon={MessageCircle} />
           </div>
           
           <button 
@@ -338,7 +340,7 @@ const Navbar = () => {
             className="fixed inset-0 bg-brand-primary z-[60] pt-32 px-6"
           >
             <div className="flex flex-col gap-8 text-center">
-              {['Portfolio', 'À Propos', 'Services', 'Processus', 'FAQ'].map((item) => (
+              {['Portfolio', 'À propos', 'Services', 'Processus', 'FAQ'].map((item) => (
                 <a 
                   key={item} 
                   href={`#${item.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, '-')}`}
@@ -351,7 +353,7 @@ const Navbar = () => {
               <a href="/video-ia/" className="text-display-md text-brand-accent">
                 Vidéo Pro IA
               </a>
-              <BrandButton label="Contact" variant="accent" className="mt-8 mx-auto" href="#temoignages" onClick={() => setIsMenuOpen(false)} />
+              <BrandButton label="Contact" variant="accent" className="mt-8 mx-auto" href={PROJECT_LINK} external icon={MessageCircle} onClick={() => setIsMenuOpen(false)} />
             </div>
             <button 
               className="absolute top-8 right-6 text-brand-white-warm"
@@ -377,14 +379,14 @@ const Hero = () => {
 
 const ScrollingStatsBand = () => {
   const stats = [
-    "100+ Business me font confiance",
-    "6+ Années d'expérience",
-    "+500 Clients satisfaits",
-    "+200 Projets réalisés",
-    "Expertise Identité Visuelle",
-    "Contenu UGC Premium",
-    "Design Impactant",
-    "Innovation Créative"
+    "100+ entreprises nous font confiance",
+    "6+ années d'expérience",
+    "+500 clients satisfaits",
+    "+200 projets réalisés",
+    "Expertise en identité visuelle",
+    "Contenu UGC premium",
+    "Design impactant",
+    "Innovation créative"
   ];
 
   return (
@@ -435,7 +437,7 @@ const ProjectModal = ({ project, isOpen, onClose }: { project: Project | null, i
           <button
             onClick={onClose}
             className="fixed top-6 right-6 md:top-10 md:right-10 z-[120] w-10 h-10 md:w-12 md:h-12 rounded-full bg-brand-accent text-brand-white-warm flex items-center justify-center hover:rotate-90 hover:scale-110 active:scale-95 transition-all duration-500 shadow-[0_0_30px_rgba(255,94,31,0.3)] group"
-            aria-label="Close modal"
+            aria-label="Fermer"
           >
             <X className="w-5 h-5 md:w-6 md:h-6 group-hover:stroke-[2.5px] transition-all" />
           </button>
@@ -520,7 +522,7 @@ const ProjectModal = ({ project, isOpen, onClose }: { project: Project | null, i
                             <div className="space-y-6 order-2 md:order-1">
                               <h3 className="text-xl md:text-2xl font-bold text-brand-primary flex items-center gap-3">
                                 <span className="w-8 h-8 rounded-full bg-brand-accent/10 text-brand-accent flex items-center justify-center text-xs">01</span>
-                                Le Défi
+                                Le défi
                               </h3>
                               <p className="text-brand-primary/70 leading-relaxed font-light text-lg">{project.challenge}</p>
                             </div>
@@ -532,7 +534,7 @@ const ProjectModal = ({ project, isOpen, onClose }: { project: Project | null, i
                             >
                               <img 
                                 src={project.gallery?.[0] || project.image} 
-                                alt="Challenge visualization" 
+                                alt={`Le défi — ${project.title}`} 
                                 className="w-full h-full object-cover" 
                                 referrerPolicy="no-referrer" 
                               />
@@ -550,7 +552,7 @@ const ProjectModal = ({ project, isOpen, onClose }: { project: Project | null, i
                             >
                               <img 
                                 src={project.gallery?.[1] || project.image} 
-                                alt="Solution visualization" 
+                                alt={`La solution — ${project.title}`} 
                                 className="w-full h-full object-cover" 
                                 referrerPolicy="no-referrer" 
                               />
@@ -558,7 +560,7 @@ const ProjectModal = ({ project, isOpen, onClose }: { project: Project | null, i
                             <div className="space-y-6">
                               <h3 className="text-xl md:text-2xl font-bold text-brand-primary flex items-center gap-3">
                                 <span className="w-8 h-8 rounded-full bg-brand-accent/10 text-brand-accent flex items-center justify-center text-xs">02</span>
-                                La Solution
+                                La solution
                               </h3>
                               <p className="text-brand-primary/70 leading-relaxed font-light text-lg">{project.solution}</p>
                             </div>
@@ -570,7 +572,7 @@ const ProjectModal = ({ project, isOpen, onClose }: { project: Project | null, i
                             <div className="space-y-6 order-2 md:order-1">
                               <h3 className="text-xl md:text-2xl font-bold text-brand-primary flex items-center gap-3">
                                 <span className="w-8 h-8 rounded-full bg-brand-accent/10 text-brand-accent flex items-center justify-center text-xs">03</span>
-                                L'Impact
+                                L'impact
                               </h3>
                               <p className="text-brand-primary/70 leading-relaxed font-light text-lg">{project.results}</p>
                             </div>
@@ -582,7 +584,7 @@ const ProjectModal = ({ project, isOpen, onClose }: { project: Project | null, i
                             >
                               <img 
                                 src={project.gallery?.[2] || project.image} 
-                                alt="Impact results visualization" 
+                                alt={`L'impact — ${project.title}`} 
                                 className="w-full h-full object-cover" 
                                 referrerPolicy="no-referrer" 
                               />
@@ -595,7 +597,7 @@ const ProjectModal = ({ project, isOpen, onClose }: { project: Project | null, i
                       {project.gallery && project.gallery.length > 0 && (
                         <div className="mb-32">
                           <div className="flex items-center justify-between mb-12">
-                            <h3 className="font-mono text-[10px] text-brand-primary/40 uppercase font-bold tracking-widest">Exploration Visuelle</h3>
+                            <h3 className="font-mono text-[10px] text-brand-primary/40 uppercase font-bold tracking-widest">Exploration visuelle</h3>
                             <div className="h-px flex-1 bg-brand-primary/5 ml-8"></div>
                           </div>
                           
@@ -621,7 +623,7 @@ const ProjectModal = ({ project, isOpen, onClose }: { project: Project | null, i
                                 >
                                   <img 
                                     src={img} 
-                                    alt={`Gallery visual ${idx + 1}`} 
+                                    alt={`${project.title}, visuel ${idx + 1}`} 
                                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
                                     referrerPolicy="no-referrer" 
                                   />
@@ -635,7 +637,7 @@ const ProjectModal = ({ project, isOpen, onClose }: { project: Project | null, i
 
                       {/* FOOTER CTA SECTION */}
                       <div className="pt-24 border-t border-brand-primary/5 flex flex-col items-center text-center">
-                          <span className="font-mono text-[10px] text-brand-accent uppercase font-bold tracking-[0.3em] mb-6 block">What's Next?</span>
+                          <span className="font-mono text-[10px] text-brand-accent uppercase font-bold tracking-[0.3em] mb-6 block">Et maintenant ?</span>
                           <h3 className="text-display-sm text-brand-primary mb-10 font-bold leading-tight">Vous avez un projet <br/>similaire en tête ?</h3>
                           <BrandButton 
                             label="Démarrer une collaboration" 
@@ -663,7 +665,7 @@ const Portfolio = ({ onProjectSelect }: { onProjectSelect: (project: Project) =>
       <div className="container-fluid">
         <div className="flex items-end justify-between mb-8 gap-8">
           <div>
-            <h2 className="text-display-sm lg:text-display-sm leading-[1] text-brand-primary">Mes chefs-d'œuvre <br /> Récents<span className="text-brand-accent">.</span></h2>
+            <h2 className="text-display-sm lg:text-display-sm leading-[1] text-brand-primary">Nos chefs-d'œuvre <br /> récents<span className="text-brand-accent">.</span></h2>
           </div>
           <motion.a 
             href="#portfolio" 
@@ -736,41 +738,39 @@ const Portfolio = ({ onProjectSelect }: { onProjectSelect: (project: Project) =>
 
 const WhyDesignMatters = () => {
   const problems = [
-    "Une identité forte et cohérente convertit un premier regard en confiance et un prospect en client.",
-    "Un site web mal designé fait perdre des contrats au profit des concurrents moins compétents mais mieux présentés.",
-    "Des gadgets génériques finissent ignorés et n'apportent aucun retour sur votre investissement.",
-    "Un montage et un storytelling décousu dans une vidéo UGC brisent la confiance avant que le message soit entendu.",
-    "Un branding non professionnel pousse vos clients à sous-estimer la valeur de vos produits et à négocier vos prix à la baisse."
+    "Vos clients doutent de votre sérieux avant même de vous écrire.",
+    "Vos publications passent inaperçues dans leur fil d’actualité.",
+    "Ils comparent vos prix et négocient à la baisse.",
+    "Un concurrent mieux présenté remporte le client."
   ];
 
   const solutions = [
-    "Un branding cohérent installe votre crédibilité avant même le premier échange.",
-    "Un site bien designé garde le prospect assez longtemps pour que votre devis soit lu et accepté.",
-    "Un gadget premium personnalisé reste dans les mains de vos clients pour créer de l'impact.",
-    "Une vidéo UGC bien montée retient l'attention jusqu'à la dernière seconde et pousse à l'action.",
-    "Un branding soigné ferme la porte aux négociations prix ou vous donne le levier pour monter vos prix."
+    "Votre crédibilité s’installe dès le premier regard.",
+    "Vos publications arrêtent le défilement et donnent envie de vous écrire.",
+    "Vous défendez vos prix plus facilement.",
+    "Vos clients se souviennent de vous et vous recommandent."
   ];
 
   return (
-    <section id="a-propos" className="section-padding-fluid bg-[#F7F7F7]">
+    <section id="pourquoi" className="section-padding-fluid bg-[#F7F7F7]">
       <div className="container-fluid">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-8">
           <div className="max-w-xl">
-            <h2 className="text-display-sm lg:text-display-sm text-brand-primary leading-[1.1]">Le Design, <br /> Ça Change Tout<span className="text-brand-accent">.</span></h2>
+            <h2 className="text-display-sm lg:text-display-sm text-brand-primary leading-[1.1]">Pourquoi un design professionnel fait vendre<span className="text-brand-accent">.</span></h2>
           </div>
           <div className="max-w-sm md:text-right">
             <p className="text-brand-primary/60 font-sans font-light text-[16px] leading-relaxed">
-              Un bref aperçu pratique des dommages qu'une mauvaise créa peut causer à votre business et des avantages d'un branding pro.
+              Ce que vos clients voient de vous décide s’ils vous font confiance, avant même le premier échange.
             </p>
           </div>
         </div>
 
         <div className="md:border md:border-dashed md:border-brand-primary/10 md:rounded-[48px] md:bg-white md:shadow-sm p-0 md:p-12 lg:p-16">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-12 items-start">
-            
+
             {/* Left Column - Problems */}
             <div className="flex flex-col">
-              <h3 className="font-sans font-normal text-brand-primary/50 text-[18px] text-center mb-8">Une Créa Amateur</h3>
+              <h3 className="font-sans font-normal text-brand-primary/50 text-[18px] text-center mb-8">Avec un visuel amateur</h3>
               <div className="border border-dashed border-brand-primary/10 rounded-[32px] p-6 md:p-8 bg-transparent flex-grow">
                 <ul className="space-y-8">
                   {problems.map((item, i) => (
@@ -787,7 +787,7 @@ const WhyDesignMatters = () => {
 
             {/* Right Column - Solutions */}
             <div className="flex flex-col">
-              <h3 className="font-sans font-bold text-brand-accent text-[18px] text-center mb-8">Une Créa Professionnelle</h3>
+              <h3 className="font-sans font-bold text-brand-accent text-[18px] text-center mb-8">Avec un visuel professionnel</h3>
               <div className="p-6 md:p-10 lg:p-12 bg-brand-primary rounded-[32px] shadow-2xl flex-grow">
                 <ul className="space-y-8">
                   {solutions.map((item, i) => (
@@ -813,17 +813,17 @@ const Process = () => {
   const [activeStep, setActiveStep] = useState(0);
 
   const steps = [
-    { 
-      num: '1', 
-      desc: "Partagez votre projet, vos objectifs et l'univers de votre marque. On définit ensemble la direction créative la plus adaptée à ce que vous voulez transmettre."
+    {
+      title: "Vous nous écrivez.",
+      desc: "Partagez votre projet, vos objectifs et l’univers de votre marque sur WhatsApp. Nous définissons ensemble la bonne direction."
     },
-    { 
-      num: '2', 
-      desc: "On développe les concepts visuels, on affine chaque détail et on vous soumet les propositions. Vous donnez vos retours — on ajuste jusqu'à ce que ce soit juste."
+    {
+      title: "Nous créons, vous validez.",
+      desc: "Nous préparons les propositions et vous les soumettons. Vous donnez votre avis, nous ajustons."
     },
-    { 
-      num: '3', 
-      desc: "Vos fichiers finaux sont livrés dans tous les formats dont vous avez besoin. Votre identité est prête à être déployée partout, immédiatement et sans friction."
+    {
+      title: "Vous recevez vos fichiers.",
+      desc: "Vos fichiers finaux sont livrés dans les formats dont vous avez besoin, prêts à être utilisés partout."
     }
   ];
 
@@ -832,25 +832,21 @@ const Process = () => {
       <div className="container-fluid">
         <div className="border border-dashed border-brand-white-warm/20 rounded-[48px] overflow-hidden">
           <div className="grid grid-cols-12 items-stretch">
-            
+
             {/* Left Column — Static Header */}
             <div className="col-span-12 md:col-span-4 pt-8 pb-4 pl-12 pr-4 md:pt-12 md:pl-[4.5rem] md:pr-8 md:pb-4 lg:p-12 flex flex-col items-start text-left lg:border-r border-dashed border-brand-white-warm/20">
               <h2 className="text-display-sm lg:text-display-sm font-bold text-brand-white-warm uppercase leading-[1.1] mb-6 md:mb-8 w-full max-w-xl lg:max-w-none">
-                Trois étapes vers <br />
-                un résultat qui <span className="text-brand-white-warm/30">marque.</span>
+                Comment se passe un projet avec CRéiACOM ?
               </h2>
-              
-              <p className="text-brand-text-secondary font-sans font-light text-[16px] leading-relaxed mb-8 md:mb-8 max-w-lg lg:max-w-xs">
-                Il existe mille façons de créer un visuel. Mais ce qui fait la différence, c'est une méthode claire et éprouvée. 
-                Notre processus est conçu pour être structuré de notre côté et simple du vôtre — pour que chaque projet 
-                aboutisse à une identité forte.
-              </p>
-              
+
               <div className="hidden lg:flex w-full justify-center mt-12">
-                <BrandButton 
-                  label="Démarrer Ici"
+                <BrandButton
+                  label="Discuter de mon projet"
                   variant="accent"
                   size="lg"
+                  href={PROJECT_LINK}
+                  external
+                  icon={MessageCircle}
                   className="w-full justify-center lg:text-[10px] xl:text-[11px] lg:px-4 lg:py-2.5 xl:px-5 xl:py-3 lg:gap-3 xl:gap-4"
                   iconClassName="lg:w-7 lg:h-7 xl:w-8 xl:h-8"
                   iconInnerClassName="lg:w-3.5 lg:h-3.5 xl:w-4 xl:h-4"
@@ -863,87 +859,81 @@ const Process = () => {
               {steps.map((step, i) => {
                 const isActive = activeStep === i;
                 return (
-                  <motion.div 
-                    key={step.num}
+                  <motion.div
+                    key={step.title}
                     initial={{ opacity: 0, x: 20 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: i * 0.2 }}
                     onMouseEnter={() => setActiveStep(i)}
+                    onClick={() => setActiveStep(i)}
                     className="relative group w-full max-w-xl cursor-default"
                   >
                     {/* Step Card Container */}
-                    <motion.div 
+                    <motion.div
                       layout
                       initial={false}
                       animate={{
                         backgroundColor: isActive ? "rgba(255, 255, 255, 1)" : "rgba(255, 255, 255, 0)",
-                        borderColor: isActive ? "rgba(245, 240, 232, 0.1)" : "rgba(245, 240, 232, 0)",
+                        borderColor: isActive ? "rgba(245, 240, 232, 0.1)" : "rgba(245, 240, 232, 0.12)",
                         boxShadow: isActive ? "0 25px 50px -12px rgba(0, 0, 0, 0.3)" : "0 0px 0px rgba(0,0,0,0)",
                       }}
-                      transition={{ 
-                        duration: 0.3, 
-                        ease: "easeOut" 
+                      transition={{
+                        duration: 0.3,
+                        ease: "easeOut"
                       }}
                       className={`
-                        relative flex items-center min-h-[120px] rounded-[32px] ml-8 md:ml-10 border transition-all duration-300
-                        ${isActive ? 'p-5 md:p-7 text-brand-primary' : 'p-3 md:p-5 text-brand-white-warm/30'}
+                        relative flex items-center min-h-[120px] rounded-[32px] ml-8 md:ml-10 border pl-10 md:pl-12 pr-5 md:pr-7 py-5 transition-colors duration-300
+                        ${isActive ? 'text-brand-primary' : 'text-brand-white-warm/70'}
                       `}
                     >
-                      
-                      {/* Floating Step Number Circle */}
-                      <AnimatePresence mode="wait">
-                        {isActive && (
-                          <motion.div 
-                            initial={{ opacity: 0, scale: 0.5, x: "-50%", y: "-50%" }}
-                            animate={{ opacity: 1, scale: 1, x: "-50%", y: "-50%" }}
-                            exit={{ opacity: 0, scale: 0.5, x: "-50%", y: "-50%" }}
-                            transition={{ type: "spring", stiffness: 500, damping: 30 }}
-                            className="absolute left-0 top-1/2 w-12 h-12 md:w-14 md:h-14 rounded-full bg-brand-accent text-white flex items-center justify-center shadow-xl z-20 border-[6px] border-brand-primary"
-                          >
-                            <span className="text-sm md:text-base font-display font-bold">
-                              {step.num}
-                            </span>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
 
-                      {/* Step Description Text */}
-                      <p 
-                        className={`
-                          font-sans leading-relaxed text-[16px] md:text-[19px] transition-all duration-300
-                          ${isActive 
-                            ? 'font-medium pl-6 md:pl-8' // Offset text to make room for the floating number
-                            : 'font-light pl-0'
-                          }
-                        `}
+                      {/* Step number: always visible, orange on the active step */}
+                      <span
+                        className={`absolute left-0 top-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 md:w-14 md:h-14 rounded-full flex items-center justify-center z-20 border-[6px] border-brand-primary text-sm md:text-base font-display font-bold transition-colors duration-300 ${
+                          isActive ? 'bg-brand-accent text-white shadow-xl' : 'bg-brand-surface text-brand-white-warm'
+                        }`}
                       >
-                        {step.desc}
-                      </p>
+                        {i + 1}
+                      </span>
+
+                      {/* Step title and text */}
+                      <div>
+                        <h3 className="font-display font-bold text-[18px] md:text-[21px] leading-tight mb-1">{step.title}</h3>
+                        <p className={`font-sans leading-relaxed text-[16px] md:text-[17px] ${isActive ? 'font-medium' : 'font-light'}`}>
+                          {step.desc}
+                        </p>
+                      </div>
                     </motion.div>
                   </motion.div>
                 );
               })}
-              
+
               {/* Mobile/Tablet Button — Appears after the steps */}
               <div className="lg:hidden w-full max-w-xl mt-8 mb-4 px-4 md:px-8 flex justify-center">
                 {/* Small mobile version */}
                 <div className="sm:hidden w-full">
-                  <BrandButton 
-                    label="Démarrer Votre Projet"
+                  <BrandButton
+                    label="Discuter de mon projet"
                     variant="accent"
                     size="sm"
                     fullWidth={true}
+                    href={PROJECT_LINK}
+                    external
+                    icon={MessageCircle}
                   />
                 </div>
-                
+
                 {/* Tablet / Large Mobile version */}
                 <div className="hidden sm:inline-block">
-                  <BrandButton 
-                    label="Démarrer Votre Projet"
+                  <BrandButton
+                    label="Discuter de mon projet"
                     variant="accent"
                     size="md"
                     className="sm:w-auto sm:inline-flex"
+                    href={PROJECT_LINK}
+                    external
+                    icon={MessageCircle}
                   />
                 </div>
               </div>
@@ -966,7 +956,7 @@ const MesSolutions = () => {
         <div className="flex flex-col md:flex-row md:items-end justify-between items-start mb-16 gap-12">
           <div className="flex flex-col items-start">
             <h2 className="text-display-sm lg:text-display-sm text-brand-primary leading-[1.1]">
-              Mes Solutions <br /> Créatives<span className="text-brand-accent">.</span>
+              Nos solutions <br /> créatives<span className="text-brand-accent">.</span>
             </h2>
           </div>
           <div className="max-w-[440px] md:text-right">
@@ -1098,8 +1088,8 @@ const FAQ = () => {
             </div>
             
             <h2 className="text-display-sm lg:text-display-sm text-brand-primary leading-[1.1] mb-6">
-              Des Questions ? <br />
-              On a les Réponses<span className="text-brand-accent">.</span>
+              Des questions ? <br />
+              Nous avons les réponses<span className="text-brand-accent">.</span>
             </h2>
             
             <p className="text-brand-primary/50 text-[16px] leading-relaxed max-w-sm">
@@ -1188,7 +1178,7 @@ const Testimonials = () => {
                 <div className="w-20 h-20 rounded-full overflow-hidden mb-8 mx-auto border-4 border-white/5">
                   <img 
                     src="https://lh3.googleusercontent.com/d/1QnQiOkuFy2TFrHUU88mMPVbqKw2rrSAF" 
-                    alt="Intro Call"
+                    alt="Réserver un appel avec CRéiACOM"
                     className="w-full h-full object-cover"
                   />
                 </div>
@@ -1201,14 +1191,14 @@ const Testimonials = () => {
                   <div className="space-y-2">
                     <input 
                       type="text" 
-                      placeholder="Nom Complet" 
+                      placeholder="Nom complet" 
                       className="w-full bg-white/5 border border-white/10 rounded-2xl py-3 px-5 sm:py-4 sm:px-6 text-white placeholder:text-white/30 focus:outline-none focus:border-brand-accent transition-colors font-sans text-[14px] sm:text-[15px]" 
                     />
                   </div>
                   <div className="space-y-2">
                     <input 
                       type="email" 
-                      placeholder="Adresse Email" 
+                      placeholder="Adresse e-mail" 
                       className="w-full bg-white/5 border border-white/10 rounded-2xl py-3 px-5 sm:py-4 sm:px-6 text-white placeholder:text-white/30 focus:outline-none focus:border-brand-accent transition-colors font-sans text-[14px] sm:text-[15px]" 
                     />
                   </div>
@@ -1225,6 +1215,8 @@ const Testimonials = () => {
                   label="Réserver un appel"
                   variant="white"
                   size="md"
+                  href={PROJECT_LINK}
+                  external
                   icon={ArrowUpRight}
                   className="mt-4 md:mt-2 sm:w-auto sm:inline-flex"
                   fullWidth={true}
@@ -1257,6 +1249,113 @@ const Testimonials = () => {
   );
 };
 
+/** Orange volumetric halo defined in index.css (same as the Vidéo Pro IA page). */
+const Halo = () => (
+  <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-70" aria-hidden>
+    <div className="halo-core" />
+    <div className="halo-ray halo-ray-1" />
+    <div className="halo-ray halo-ray-2" />
+    <div className="halo-ray halo-ray-3" />
+    <div className="halo-grain" />
+  </div>
+);
+
+// Cédimex spot: the demo video of the featured offer. The poster is a frame
+// taken from the video by Cloudinary (so_2 = image at 2 seconds).
+const DEMO_VIDEO = 'https://res.cloudinary.com/dh9lweo5j/video/upload/v1797851283/Cedimex_spot_16x9_v5_ldow5k.mp4';
+const DEMO_POSTER = 'https://res.cloudinary.com/dh9lweo5j/video/upload/so_2/v1797851283/Cedimex_spot_16x9_v5_ldow5k.jpg';
+
+const FeaturedOffer = () => {
+  const [playing, setPlaying] = useState(false);
+
+  return (
+    <section id="offre-phare" className="relative section-padding-fluid bg-brand-primary overflow-hidden">
+      <Halo />
+      <div className="container-fluid relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <span className="block font-mono text-[12px] uppercase tracking-[0.15em] font-bold text-brand-white-warm/50 mb-6">
+              Notre offre phare
+            </span>
+            <h2 className="text-display-sm text-brand-white-warm leading-[1.1] mb-6">
+              Votre vidéo publicitaire prête en 48 h, sans tournage<span className="text-brand-accent">.</span>
+            </h2>
+            <p className="text-brand-white-warm/70 font-sans font-light text-[16px] md:text-[18px] leading-relaxed mb-8 max-w-xl">
+              Envoyez vos photos et votre logo sur WhatsApp. Nous écrivons le script, vous le validez, puis nous créons une vidéo prête pour vos statuts WhatsApp, Facebook et TikTok.
+            </p>
+            <ul className="flex flex-wrap gap-x-6 gap-y-3 mb-10">
+              {['Dès 20 000 F', 'Prête dès 48 h', 'Script validé par vous'].map((m) => (
+                <li key={m} className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-brand-white-warm/70">
+                  <Check className="w-3.5 h-3.5 text-brand-accent stroke-[3]" />
+                  {m}
+                </li>
+              ))}
+            </ul>
+            <BrandButton label="Découvrir la vidéo publicitaire" variant="accent" size="lg" href="/video-ia/" />
+          </div>
+
+          {/* Demo video: plays on click, with sound */}
+          <div className="relative aspect-video rounded-[32px] overflow-hidden border border-brand-white-warm/10 shadow-2xl bg-black">
+            {playing ? (
+              <video src={DEMO_VIDEO} poster={DEMO_POSTER} controls autoPlay playsInline className="w-full h-full object-contain" />
+            ) : (
+              <button type="button" onClick={() => setPlaying(true)} className="group absolute inset-0 w-full h-full" aria-label="Lire la vidéo publicitaire Cédimex">
+                <img
+                  src={DEMO_POSTER}
+                  alt="Vidéo publicitaire pour Cédimex"
+                  loading="lazy"
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <span className="absolute inset-0 bg-gradient-to-t from-brand-primary/70 via-transparent to-transparent" />
+                <span className="absolute inset-0 flex items-center justify-center">
+                  <span className="w-20 h-20 rounded-full bg-brand-white-warm text-brand-primary flex items-center justify-center transition-all duration-500 group-hover:bg-brand-accent group-hover:text-brand-white-warm">
+                    <Play className="w-7 h-7 fill-current ml-1" />
+                  </span>
+                </span>
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+const About = () => (
+  <section id="a-propos" className="section-padding-fluid bg-[#F7F7F7]">
+    <div className="container-fluid">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
+        <div className="lg:col-span-5">
+          <span className="block font-mono text-[12px] uppercase tracking-[0.15em] font-bold text-brand-primary/40 mb-6">
+            Qui sommes-nous
+          </span>
+          <h2 className="text-display-sm text-brand-primary leading-[1.1]">
+            Un studio de design à Abomey-Calavi<span className="text-brand-accent">.</span>
+          </h2>
+        </div>
+        <p className="lg:col-span-7 text-brand-primary/70 font-sans font-light text-[18px] md:text-[20px] leading-relaxed">
+          CRéiACOM est un studio de design basé à Abomey-Calavi. Depuis plus de 6 ans, nous créons l’identité visuelle, les sites web, les applications et les vidéos de commerces, d’écoles et d’entreprises au Bénin. Notre conviction : une marque n’a pas besoin d’un gros budget pour paraître professionnelle, elle a besoin d’un design juste. Tout se passe sur WhatsApp, où que vous soyez dans le pays.
+        </p>
+      </div>
+    </div>
+  </section>
+);
+
+const FinalCTA = () => (
+  <section className="relative bg-brand-primary overflow-hidden py-24 lg:py-32">
+    <Halo />
+    <div className="container-custom relative z-10 flex flex-col items-center text-center">
+      <h2 className="text-display-lg text-brand-white-warm max-w-4xl mb-6 break-words w-full">
+        <span className="text-brand-accent">{'{'}</span> Parlons de votre marque <span className="text-brand-accent">{'}'}</span>
+      </h2>
+      <p className="text-brand-white-warm/70 font-sans font-light text-[16px] md:text-[18px] leading-relaxed max-w-xl mb-10">
+        Dites-nous ce que vous voulez faire passer. Nous vous répondons sur WhatsApp avec une première idée.
+      </p>
+      <BrandButton label="Discuter de mon projet" variant="accent" size="lg" href={PROJECT_LINK} external icon={MessageCircle} />
+    </div>
+  </section>
+);
+
 export default function App() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -1269,13 +1368,16 @@ export default function App() {
       <Navbar />
       <Hero />
       <ScrollingStatsBand />
+      <FeaturedOffer />
       <Portfolio onProjectSelect={(p) => setSelectedProject(p)} />
       <WhyDesignMatters />
       <MesSolutions />
       <Process />
+      <About />
       <FAQ />
       <Testimonials />
       <CompanyWorkBand />
+      <FinalCTA />
       <Footer />
       
       <ProjectModal 

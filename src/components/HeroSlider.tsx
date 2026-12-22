@@ -13,33 +13,33 @@ interface Slide {
 
 const HERO_SLIDES: Slide[] = [
   {
-    title: 'Assez Calme Pour Écouter Et Comprendre.',
+    title: 'Assez calme pour écouter et comprendre.',
     description: 'Accessible, direct, sans costume ni jargon. Exactement comme les marques qui durent — ce qui compte, c\'est ce qu\'il y a dedans.',
     image: 'https://res.cloudinary.com/dh9lweo5j/image/upload/v1797844570/hero-portrait-original-4k_dxqbrf.jpg'
   },
   {
-    title: 'Assez Redoutable Pour Faire La Différence.',
+    title: 'Assez redoutable pour faire la différence.',
     description: 'Chaque projet commence par une question : quelle histoire cette marque doit-elle raconter ? Le design vient après. Toujours.',
     image: 'https://res.cloudinary.com/dh9lweo5j/image/upload/v1797927372/hero-bureau-ordinateur-1920x1080_thob8w.webp'
   },
   {
-    title: 'Identité. Visuel. Tout Tient Ensemble.',
+    title: 'Identité. Visuel. Tout tient ensemble.',
     description: 'Identité visuelle, motion, direction artistique — pas des services séparés. Un seul regard, une seule cohérence, une marque qui s\'impose partout.',
     image: 'https://res.cloudinary.com/dh9lweo5j/image/upload/v1797927372/hero-groupe-ordinateur-1920x1080_kxbdik.webp'
   },
   {
-    title: 'Transformer Une Entreprise En Marque Vivante.',
+    title: 'Transformer une entreprise en marque vivante.',
     description: 'Une marque mémorable n\'est pas un logo. C\'est une présence, une voix, une émotion que le client reconnaît avant même de lire ton nom.',
     image: 'https://res.cloudinary.com/dh9lweo5j/image/upload/v1797844569/hero-restobar-2-ordinateur-1920x1080_lmp2hb.webp'
   },
   {
-    title: '6 Ans. 100 Marques. Zéro Compromis.',
-    description: "Plus de 100 entreprises ont fait confiance à cette vision. Pas parce qu'il était le moins cher — parce qu'il livrait ce qu'il promettait.",
+    title: '6 ans. 100 marques. Zéro compromis.',
+    description: "Plus de 100 entreprises ont fait confiance à cette vision. Pas parce que nous étions les moins chers — parce que nous livrions ce que nous promettions.",
     image: 'https://res.cloudinary.com/dh9lweo5j/image/upload/v1797844570/hero-logos-ordinateur-1920x1080_ks4ghb.webp'
   },
   {
-    title: "Votre Marque Mérite D'Exister Vraiment.",
-    description: "Si tu sens que ta marque ne te ressemble pas encore, c'est le bon moment. On commence par une conversation.",
+    title: "Votre marque mérite d'exister vraiment.",
+    description: "Si tu sens que ta marque ne te ressemble pas encore, c'est le bon moment. Nous commençons par une conversation.",
     image: 'https://res.cloudinary.com/dh9lweo5j/image/upload/v1797844569/hero-creiacom-ordinateur-1920x1080_jbj12c.webp'
   }
 ];

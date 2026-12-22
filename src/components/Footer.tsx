@@ -1,4 +1,21 @@
 import { Twitter, Facebook, Instagram, Youtube } from 'lucide-react';
+import { PHONE_DISPLAY, PHONE_LINK, PROJECT_LINK } from '../shared/contact';
+
+// Shared footer (homepage and Vidéo Pro IA page), texts from the
+// "Pied de page" block of the cahier Vidéo Pro IA.
+// The e-mail address comes back once CRéiACOM provides it.
+
+const FooterLabel = ({ children }: { children: string }) => (
+  <span className="block font-mono text-[10px] text-brand-text-secondary/60 uppercase tracking-widest">{children}</span>
+);
+
+const NAV_LINKS = [
+  { label: 'À propos', href: '/#a-propos' },
+  { label: 'Services', href: '/#services' },
+  { label: 'Portfolio', href: '/#portfolio' },
+  { label: 'Processus', href: '/#processus' },
+  { label: 'FAQ', href: '/#faq' },
+];
 
 export const Footer = () => (
   <footer className="bg-brand-primary pt-16 pb-8 overflow-hidden">
@@ -11,18 +28,18 @@ export const Footer = () => (
             CR{'{'}<span className="text-brand-accent lowercase">éi</span>{'}'}ACOM
           </a>
           <p className="text-brand-text-secondary text-sm leading-relaxed mb-10 font-sans font-light max-w-md">
-            Élever les Marques Par un Design Audacieux. Créatif spécialisé en identité visuelle et contenu digital premium.
+            Élever les marques par un design audacieux. Studio spécialisé en identité visuelle et en contenu digital.
           </p>
-          
+
           <div className="mt-auto">
-            <span className="block font-mono text-[10px] text-brand-text-secondary/60 uppercase tracking-widest mb-4">
-              {'{'}<span className="text-brand-accent">Social Media</span>{'}'}
-            </span>
+            <div className="mb-4">
+              <FooterLabel>Réseaux sociaux</FooterLabel>
+            </div>
             <div className="flex gap-3">
               {[Twitter, Facebook, Instagram, Youtube].map((Icon, i) => (
-                <a 
-                  key={i} 
-                  href="#" 
+                <a
+                  key={i}
+                  href="#"
                   className="w-10 h-10 rounded-full bg-brand-white-warm/5 border border-brand-white-warm/10 flex items-center justify-center text-brand-white-warm hover:bg-brand-accent hover:border-brand-accent transition-all duration-300"
                 >
                   <Icon className="w-4 h-4" />
@@ -35,19 +52,27 @@ export const Footer = () => (
         {/* Column 2 — Navigation (Narrow / Middle) */}
         <div className="lg:col-span-2 flex flex-col lg:items-center">
           <div className="flex flex-col">
-            <span className="block font-mono text-[10px] text-brand-text-secondary/60 uppercase tracking-widest mb-8">
-              {'{'}<span className="text-brand-accent">Navigation</span>{'}'}
-            </span>
+            <div className="mb-8">
+              <FooterLabel>Navigation</FooterLabel>
+            </div>
             <nav className="flex flex-col gap-4">
-              {['À Propos', 'Services', 'Portfolio', 'Processus', 'FAQ', 'Contact'].map((item) => (
-                <a 
-                  key={item} 
-                  href={item === 'Contact' ? '/#temoignages' : `/#${item.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, '-')}`}
+              {NAV_LINKS.map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
                   className="text-brand-white-warm/80 hover:text-brand-accent transition-colors font-sans text-[16px] w-fit"
                 >
-                  {item}
+                  {link.label}
                 </a>
               ))}
+              <a
+                href={PROJECT_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-brand-white-warm/80 hover:text-brand-accent transition-colors font-sans text-[16px] w-fit"
+              >
+                Contact
+              </a>
               <a
                 href="/video-ia/"
                 className="text-brand-accent hover:text-brand-white-warm transition-colors font-sans text-[16px] w-fit"
@@ -61,14 +86,14 @@ export const Footer = () => (
         {/* Column 3 — Contact/CTA (Right Aligned to container) */}
         <div className="lg:col-span-5 flex flex-col items-start lg:items-end text-left lg:text-right">
           <span className="block font-mono text-[10px] text-brand-accent uppercase tracking-widest mb-8">
-            — Let's Work Together
+            — Travaillons ensemble
           </span>
-          
-          <a 
-            href="mailto:hello@creacom.com" 
+
+          <a
+            href={PHONE_LINK}
             className="text-[clamp(1.25rem,3.5vw,2.2rem)] lg:text-[clamp(1.8rem,3vw,2.6rem)] lg:tracking-[0.01em] font-display font-bold text-brand-white-warm hover:text-brand-accent transition-colors duration-500 break-words mb-8 leading-tight block w-full"
           >
-            hello@creacom.com
+            {PHONE_DISPLAY}
           </a>
 
           {/* Business Rule / Separator */}
@@ -76,22 +101,19 @@ export const Footer = () => (
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 lg:gap-0 w-full">
             <div className="space-y-4 lg:pr-8">
-              <span className="block font-mono text-[10px] text-brand-text-secondary/60 uppercase tracking-widest">
-                {'{'}<span className="text-brand-accent">Our Office</span>{'}'}
-              </span>
-              <p className="text-brand-white-warm/80 text-[13px] leading-relaxed font-sans">
-                2972 Westheimer Rd. Santa<br />
-                Ana, Illinois 85486
-              </p>
+              <FooterLabel>Notre studio</FooterLabel>
+              <p className="text-brand-white-warm/80 text-[13px] leading-relaxed font-sans">Abomey-Calavi, Bénin</p>
             </div>
-            
+
             <div className="space-y-4">
-              <span className="block font-mono text-[10px] text-brand-text-secondary/60 uppercase tracking-widest">
-                {'{'}<span className="text-brand-accent">Contact</span>{'}'}
-              </span>
+              <FooterLabel>Contact</FooterLabel>
               <div className="text-brand-white-warm/80 text-[13px] space-y-1 font-sans">
-                <p><span className="text-brand-text-secondary/40 mr-1">Email:</span> hello@creacom.com</p>
-                <p><span className="text-brand-text-secondary/40 mr-1">Phone:</span> +229 00 00 00 00</p>
+                <p>
+                  <span className="text-brand-text-secondary/40 mr-1">Téléphone / WhatsApp :</span>
+                  <a href={PHONE_LINK} className="hover:text-brand-accent transition-colors whitespace-nowrap">
+                    {PHONE_DISPLAY}
+                  </a>
+                </p>
               </div>
             </div>
           </div>
@@ -99,12 +121,12 @@ export const Footer = () => (
       </div>
     </div>
 
-    {/* ZONE 2 — Large display text band */}
-    <div className="w-full select-none pointer-events-none overflow-hidden py-12 border-t border-brand-white-warm/5">
+    {/* ZONE 2 — Large display text band: the footer slogan */}
+    <div className="w-full select-none pointer-events-none overflow-hidden py-12 border-t border-brand-white-warm/5" aria-hidden>
       <div className="container-custom">
-        <h2 className="text-[4vw] font-display font-black text-brand-white-warm leading-none whitespace-nowrap tracking-tighter text-center">
-          {'{'} <span className="text-brand-accent">Une marque vivante</span> {'}'}
-        </h2>
+        <p className="text-[clamp(1.4rem,3.2vw,3.4rem)] font-display font-black text-brand-white-warm leading-tight tracking-tighter text-center">
+          Élever les marques par un <span className="text-brand-accent">design audacieux</span>
+        </p>
       </div>
     </div>
 
@@ -120,8 +142,8 @@ export const Footer = () => (
           </a>
         </div>
 
-        <p className="text-brand-text-secondary/40 font-mono text-[10px] uppercase tracking-widest font-medium order-2 md:order-2">
-          Copyright ©WebEdit. {new Date().getFullYear()}
+        <p className="text-brand-text-secondary/40 font-mono text-[10px] tracking-widest font-medium order-2 md:order-2">
+          © 2026 CRéiACOM. Tous droits réservés.
         </p>
       </div>
     </div>
