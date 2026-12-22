@@ -402,7 +402,7 @@ export const HeroSlider = () => {
         <p className="font-mono text-[12px] uppercase tracking-[0.15em] font-bold text-brand-white-warm/80 mb-5">
           Studio de design · Abomey-Calavi, Bénin
         </p>
-        <h1 className="font-display font-bold text-[2rem] leading-[1.08] sm:text-5xl lg:text-[4.2vw] lg:leading-[1.02] tracking-[-0.01em] max-w-[18ch] lg:max-w-[22ch] mx-auto">
+        <h1 className="font-display font-bold text-[clamp(1.9rem,1.1rem+3.6vw,4.6rem)] leading-[1.05] tracking-[-0.01em] max-w-[18ch] lg:max-w-[22ch] mx-auto">
           Studio de design et de vidéo publicitaire au Bénin<span className="text-brand-accent">.</span>
         </h1>
         <p className="font-sans text-[16px] md:text-[18px] leading-relaxed opacity-85 max-w-[40rem] mx-auto mt-5 mb-8">

@@ -881,7 +881,7 @@ const Process = () => {
 
             {/* Left Column — Static Header */}
             <div className="col-span-12 md:col-span-4 pt-8 pb-4 pl-12 pr-4 md:pt-12 md:pl-[4.5rem] md:pr-8 md:pb-4 lg:p-12 flex flex-col items-start text-left lg:border-r border-dashed border-brand-white-warm/20">
-              <h2 className="text-display-sm lg:text-display-sm font-bold text-brand-white-warm uppercase leading-[1.1] mb-6 md:mb-8 w-full max-w-xl lg:max-w-none">
+              <h2 className="text-display-sm lg:text-display-sm font-bold text-brand-white-warm leading-[1.1] mb-6 md:mb-8 w-full max-w-xl lg:max-w-none">
                 Comment se passe un projet avec CRéiACOM ?
               </h2>
 
@@ -1334,7 +1334,7 @@ const FinalCTA = () => (
   <section className="relative bg-brand-primary overflow-hidden py-24 lg:py-32">
     <Halo />
     <div className="container-custom relative z-10 flex flex-col items-center text-center">
-      <h2 className="text-display-lg text-brand-white-warm max-w-4xl mb-6 break-words w-full">
+      <h2 className="text-display-lg text-brand-white-warm max-w-4xl mb-6 w-full">
         <span className="text-brand-accent">{'{'}</span> Parlons de votre marque <span className="text-brand-accent">{'}'}</span>
       </h2>
       <p className="text-brand-white-warm/70 font-sans font-light text-[16px] md:text-[18px] leading-relaxed max-w-xl mb-10">

@@ -969,7 +969,7 @@ const FinalCTA = () => (
     <div className="container-custom relative z-10 flex flex-col items-center text-center">
       <Reveal className="flex flex-col items-center w-full">
         <SectionLabel text={FINAL_CTA.label} dark braces />
-        <h2 className="text-display-lg text-brand-white-warm max-w-4xl mb-6 break-words w-full">
+        <h2 className="text-display-lg text-brand-white-warm max-w-4xl mb-6 w-full">
           {FINAL_CTA.title}
           <span className="text-brand-accent">.</span>
         </h2>

@@ -64,7 +64,7 @@ export const BrandButton = ({
         ${readable
           ? (isLarge ? 'text-[13px] sm:text-[14px]' : 'text-[13px]')
           : (isSmall ? 'text-[10px] sm:text-[11px]' : isMedium ? 'text-[11px] sm:text-[12px]' : 'text-[12px] sm:text-[13px]')}
-        rounded-full font-sans font-bold uppercase ${readable ? 'tracking-[0.08em] text-left leading-tight whitespace-normal sm:whitespace-nowrap' : 'tracking-[0.1em] whitespace-nowrap'}
+        rounded-full font-sans font-bold uppercase ${readable ? 'tracking-[0.08em]' : 'tracking-[0.1em]'} text-left leading-tight whitespace-normal sm:whitespace-nowrap max-w-full
         transition-all duration-300 group
         ${bgClass} ${textClass}
         ${className}
