@@ -6,6 +6,8 @@ export const WHATSAPP_NUMBER = '2290166409720';
 export const PHONE_DISPLAY = '+229 01 66 40 97 20';
 export const PHONE_LINK = 'tel:+2290166409720';
 
+export const EMAIL = 'creia.bj@gmail.com';
+
 export const whatsappLink = (message: string) =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 

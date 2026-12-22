@@ -30,6 +30,7 @@ import { FAQItem } from './components/FAQItem';
 import { CompanyWorkBand } from './components/CompanyWorkBand';
 import { Footer } from './components/Footer';
 import { PROJECT_LINK, whatsappLink } from './shared/contact';
+import { cldSrcSet } from './shared/cloudinary';
 
 // --- Types ---
 
@@ -75,9 +76,9 @@ const PROJECTS: Project[] = [
     category: "Identité visuelle",
     image: `${CLD}/v1797844569/hero-restobar-1-ordinateur-1920x1080_eh73qe.webp`,
     discipline: 'branding',
-    description: "Création de l'identité visuelle complète du Resto Bar Chez Grand P, du logo jusqu'aux supports du quotidien.",
-    challenge: "Un restaurant-bar a besoin d'être reconnu au premier regard, dans la rue comme sur les réseaux. Chez Grand P voulait une image chaleureuse, forte et facile à décliner sur tous ses supports.",
-    solution: "Un logo expressif qui évoque la cuisine et la convivialité, porté par un duo noir et orange énergique. L'identité a été pensée dès le départ pour vivre sur le textile, le packaging et la signalétique.",
+    description: "Création de l’identité visuelle complète du Resto Bar Chez Grand P, du logo jusqu’aux supports du quotidien.",
+    challenge: "Un restaurant-bar a besoin d’être reconnu au premier regard, dans la rue comme sur les réseaux. Chez Grand P voulait une image chaleureuse, forte et facile à décliner sur tous ses supports.",
+    solution: "Un logo expressif qui évoque la cuisine et la convivialité, porté par un duo noir et orange énergique. L’identité a été pensée dès le départ pour vivre sur le textile, le packaging et la signalétique.",
     results: "Une marque cohérente sur chaque point de contact : tenues du personnel, tabliers, boîtes à emporter, kiosque et enseignes. Le client retrouve le même univers partout où il croise Chez Grand P.",
     client: "Resto Bar Chez Grand P",
     services: ["Logo", "Charte graphique", "Textile", "Packaging", "Signalétique"]
@@ -88,9 +89,9 @@ const PROJECTS: Project[] = [
     category: "Identité visuelle et web design · 2025",
     image: `${CLD}/v1797851201/brand-identity-nafixa-2025_ywul79.jpg`,
     discipline: 'branding',
-    description: "Identité visuelle et design de la vitrine en ligne de Nafixa, marque d'appareils de soins personnels.",
+    description: "Identité visuelle et design de la vitrine en ligne de Nafixa, marque d’appareils de soins personnels.",
     challenge: "Nafixa propose des appareils de bien-être (pistolets de massage, tondeuses) sur un marché où la confiance se joue en quelques secondes. La marque devait paraître moderne, fiable et accessible.",
-    solution: "Une identité claire et lumineuse, des visuels produits soignés et une page d'accueil qui met chaque appareil en valeur, avec un message simple : le bien-être au quotidien.",
+    solution: "Une identité claire et lumineuse, des visuels produits soignés et une page d’accueil qui met chaque appareil en valeur, avec un message simple : le bien-être au quotidien.",
     results: "Une présentation en ligne professionnelle qui met les produits au premier plan et donne à Nafixa une image à la hauteur de la qualité de ses appareils.",
     client: "Nafixa",
     date: "2025",
@@ -102,10 +103,10 @@ const PROJECTS: Project[] = [
     category: "Gadgets personnalisés · 2025",
     image: `${CLD}/v1797851209/gadgets-gab-2025_itw9os.jpg`,
     discipline: 'gadgets',
-    description: "Conception d'une gamme de gadgets personnalisés pour La Générale des Assurances du Bénin.",
-    challenge: "Un assureur doit rester présent dans l'esprit de ses clients et partenaires bien après le rendez-vous. La GAB voulait des objets utiles, qui portent sa marque avec fierté.",
+    description: "Conception d’une gamme de gadgets personnalisés pour La Générale des Assurances du Bénin.",
+    challenge: "Un assureur doit rester présent dans l’esprit de ses clients et partenaires bien après le rendez-vous. La GAB voulait des objets utiles, qui portent sa marque avec fierté.",
     solution: "Une gamme complète aux couleurs de la marque, bleu et jaune : carnets, tapis de souris, parapluies, polos, gourdes, casquettes, clés USB et stylos, tous déclinés de façon cohérente.",
-    results: "Des objets que l'on garde et que l'on utilise chaque jour, qui font voyager la marque GAB au bureau, dans la rue et lors des événements.",
+    results: "Des objets que l’on garde et que l’on utilise chaque jour, qui font voyager la marque GAB au bureau, dans la rue et lors des événements.",
     client: "La Générale des Assurances du Bénin",
     date: "2025",
     services: ["Objets promotionnels", "Objets publicitaires", "Textile", "Maquettes"]
@@ -117,9 +118,9 @@ const PROJECTS: Project[] = [
     image: `${CLD}/v1797851207/gadgets-ags-2023-v2_qbec5a.jpg`,
     discipline: 'gadgets',
     description: "Gadgets et supports événementiels personnalisés pour Ashley Global & Services.",
-    challenge: "AGS avait besoin d'une présence visible et cohérente, aussi bien sur le terrain lors de ses événements qu'au quotidien auprès de ses équipes et partenaires.",
+    challenge: "AGS avait besoin d’une présence visible et cohérente, aussi bien sur le terrain lors de ses événements qu’au quotidien auprès de ses équipes et partenaires.",
     solution: "Une déclinaison de la marque sur des supports variés : drapeaux, kakémonos, tente événementielle, tabliers, casquettes, t-shirts, mugs, stylos et sacs, avec un motif graphique commun.",
-    results: "Une marque reconnaissable d'un seul coup d'œil, du stand événementiel jusqu'aux objets du quotidien.",
+    results: "Une marque reconnaissable d’un seul coup d’œil, du stand événementiel jusqu’aux objets du quotidien.",
     client: "Ashley Global & Services",
     date: "2023",
     services: ["Objets promotionnels", "Supports événementiels", "Textile", "Objets publicitaires"]
@@ -195,7 +196,8 @@ const SERVICES: Service[] = [
 
 // Testimonials from CRéiACOM's clients, in French. The cahier asks for texts
 // validated by each client: a card is shown only once `validated` is true
-// (and the whole section stays hidden while none is). Add the person's name.
+// (and the whole section stays hidden while none is). Cards show the company
+// name only, without first names (decision of CRéiACOM).
 interface Testimonial {
   text: string;
   name: string;
@@ -250,7 +252,7 @@ const FAQ_ITEMS: { question: string; answer: React.ReactNode }[] = [
   },
   {
     question: "Comment se passe une collaboration avec vous ?",
-    answer: "Nous commençons par une phase de découverte pour comprendre vos besoins, suivie d'une proposition stratégique, du design itératif, et enfin de la livraison finale de vos actifs."
+    answer: "Nous commençons par une phase de découverte pour comprendre vos besoins, suivie d’une proposition stratégique, du design itératif, et enfin de la livraison finale de vos actifs."
   },
   {
     question: "Combien de temps faut-il pour créer une identité visuelle complète ?",
@@ -258,7 +260,7 @@ const FAQ_ITEMS: { question: string; answer: React.ReactNode }[] = [
   },
   {
     question: "Est-ce que je peux commander un seul service ou dois-je prendre un pack complet ?",
-    answer: "Absolument. Vous pouvez choisir un service spécifique comme la création de logo ou une offre complète d'identité visuelle selon vos besoins actuels."
+    answer: "Absolument. Vous pouvez choisir un service spécifique comme la création de logo ou une offre complète d’identité visuelle selon vos besoins actuels."
   },
   {
     question: "Combien de modifications sont incluses dans une prestation ?",
@@ -270,11 +272,11 @@ const FAQ_ITEMS: { question: string; answer: React.ReactNode }[] = [
   },
   {
     question: "Quels fichiers vais-je recevoir à la livraison ?",
-    answer: "Vous recevrez tous les fichiers sources (AI, EPS), des versions haute résolution (PNG, JPG) et un guide d'utilisation de la marque."
+    answer: "Vous recevrez tous les fichiers sources (AI, EPS), des versions haute résolution (PNG, JPG) et un guide d’utilisation de la marque."
   },
   {
     question: "Est-ce que vous pouvez personnaliser des gadgets en petite quantité ?",
-    answer: "Oui, nous avons des solutions pour la personnalisation premium, même en petites séries, pour préserver l'aspect exclusif de votre marque."
+    answer: "Oui, nous avons des solutions pour la personnalisation premium, même en petites séries, pour préserver l’aspect exclusif de votre marque."
   },
   {
     question: "Comment se passe le paiement ?",
@@ -425,13 +427,9 @@ const Hero = () => {
 const ScrollingStatsBand = () => {
   const stats = [
     "100+ entreprises nous font confiance",
-    "6+ années d'expérience",
+    "6+ années d’expérience",
     "+200 clients satisfaits",
-    "+500 projets réalisés",
-    "Expertise en identité visuelle",
-    "Contenu UGC premium",
-    "Design impactant",
-    "Innovation créative"
+    "+500 projets réalisés"
   ];
 
   return (
@@ -501,6 +499,8 @@ const ProjectModal = ({ project, isOpen, onClose }: { project: Project | null, i
                 <div className="relative w-full min-h-[50vh] md:min-h-[60vh] bg-[#F7F7F7] overflow-hidden flex items-end">
                   <img 
                     src={project.image}
+                    srcSet={cldSrcSet(project.image)}
+                    sizes="(min-width: 1152px) 1152px, 100vw"
                     alt={projectAlt(project)}
                     className="absolute inset-0 w-full h-full object-cover" 
                     referrerPolicy="no-referrer" 
@@ -579,6 +579,8 @@ const ProjectModal = ({ project, isOpen, onClose }: { project: Project | null, i
                             >
                               <img 
                                 src={project.gallery?.[0] || project.image} 
+                                srcSet={cldSrcSet(project.gallery?.[0] || project.image)}
+                                sizes="(min-width: 768px) 45vw, 100vw"
                                 alt={`Le défi — ${project.title}`} 
                                 className="w-full h-full object-cover" 
                                 referrerPolicy="no-referrer" 
@@ -597,6 +599,8 @@ const ProjectModal = ({ project, isOpen, onClose }: { project: Project | null, i
                             >
                               <img 
                                 src={project.gallery?.[1] || project.image} 
+                                srcSet={cldSrcSet(project.gallery?.[1] || project.image)}
+                                sizes="(min-width: 768px) 45vw, 100vw"
                                 alt={`La solution — ${project.title}`} 
                                 className="w-full h-full object-cover" 
                                 referrerPolicy="no-referrer" 
@@ -617,7 +621,7 @@ const ProjectModal = ({ project, isOpen, onClose }: { project: Project | null, i
                             <div className="space-y-6 order-2 md:order-1">
                               <h3 className="text-xl md:text-2xl font-bold text-brand-primary flex items-center gap-3">
                                 <span className="w-8 h-8 rounded-full bg-brand-accent/10 text-brand-accent flex items-center justify-center text-xs">03</span>
-                                L'impact
+                                L’impact
                               </h3>
                               <p className="text-brand-primary/70 leading-relaxed font-light text-lg">{project.results}</p>
                             </div>
@@ -629,7 +633,9 @@ const ProjectModal = ({ project, isOpen, onClose }: { project: Project | null, i
                             >
                               <img 
                                 src={project.gallery?.[2] || project.image} 
-                                alt={`L'impact — ${project.title}`} 
+                                srcSet={cldSrcSet(project.gallery?.[2] || project.image)}
+                                sizes="(min-width: 768px) 45vw, 100vw"
+                                alt={`L’impact — ${project.title}`} 
                                 className="w-full h-full object-cover" 
                                 referrerPolicy="no-referrer" 
                               />
@@ -668,6 +674,8 @@ const ProjectModal = ({ project, isOpen, onClose }: { project: Project | null, i
                                 >
                                   <img 
                                     src={img} 
+                                    srcSet={cldSrcSet(img)}
+                                    sizes="(min-width: 1024px) 25vw, 50vw"
                                     alt={`${project.title}, visuel ${idx + 1}`} 
                                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
                                     referrerPolicy="no-referrer" 
@@ -741,6 +749,8 @@ const Portfolio = ({ onProjectSelect }: { onProjectSelect: (project: Project) =>
               <div className="relative aspect-[4/3] rounded-[14px] overflow-hidden bg-white border border-[#E8E8E8] mb-6 shadow-sm">
                 <img 
                   src={project.image}
+                  srcSet={cldSrcSet(project.image)}
+                  sizes="(min-width: 768px) 50vw, 100vw"
                   alt={projectAlt(project)}
                   loading="lazy"
                   className="w-full h-full object-cover transition-all duration-700 group-hover:scale-105"
@@ -1009,6 +1019,12 @@ const MesSolutions = () => {
             <p className="text-brand-primary/50 text-[16px] font-sans leading-relaxed">
               Une seule équipe pour l’image de votre marque : du logo au site web, en passant par la vidéo.
             </p>
+            <a
+              href="/video-ia/"
+              className="inline-flex items-center gap-2 mt-4 font-sans font-semibold text-[15px] text-brand-accent hover:text-brand-primary transition-colors"
+            >
+              Découvrir nos vidéos publicitaires <ArrowRight className="w-4 h-4" />
+            </a>
           </div>
         </div>
 
@@ -1076,6 +1092,8 @@ const MesSolutions = () => {
                   <div className="aspect-[4/5] overflow-hidden">
                     <img 
                       src={activeService.images[0]}
+                      srcSet={cldSrcSet(activeService.images[0])}
+                      sizes="(min-width: 768px) 30vw, 50vw"
                       alt={`${activeService.name} — réalisation CRéiACOM`}
                       loading="lazy"
                       className="w-full h-full object-cover grayscale-[0.5] hover:grayscale-0 transition-all duration-700" 
@@ -1085,6 +1103,8 @@ const MesSolutions = () => {
                   <div className="aspect-[4/5] overflow-hidden">
                     <img 
                       src={activeService.images[1]}
+                      srcSet={cldSrcSet(activeService.images[1])}
+                      sizes="(min-width: 768px) 30vw, 50vw"
                       alt=""
                       loading="lazy"
                       className="w-full h-full object-cover grayscale-[0.5] hover:grayscale-0 transition-all duration-700" 
@@ -1291,6 +1311,8 @@ const FeaturedOffer = () => {
               <button type="button" onClick={() => setPlaying(true)} className="group absolute inset-0 w-full h-full" aria-label="Lire la vidéo publicitaire Cédimex">
                 <img
                   src={DEMO_POSTER}
+                  srcSet={cldSrcSet(DEMO_POSTER)}
+                  sizes="(min-width: 1024px) 50vw, 100vw"
                   alt="Vidéo publicitaire pour Cédimex"
                   loading="lazy"
                   className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"

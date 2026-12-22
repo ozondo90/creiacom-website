@@ -1,8 +1,8 @@
-import { PHONE_DISPLAY, PHONE_LINK, PROJECT_LINK } from '../shared/contact';
+import { EMAIL, PHONE_DISPLAY, PHONE_LINK, PROJECT_LINK } from '../shared/contact';
 
 // Shared footer (homepage and Vidéo Pro IA page), texts from the
 // "Pied de page" block of the cahier Vidéo Pro IA.
-// The e-mail address, the social links and the legal pages come back once
+// The social links and the legal pages come back once
 // CRéiACOM provides real destinations for them (cahier vidéo, « Liens vides »).
 
 const FooterLabel = ({ children }: { children: string }) => (
@@ -96,6 +96,12 @@ export const Footer = () => (
                   <span className="text-brand-text-secondary/40 mr-1">Téléphone / WhatsApp :</span>
                   <a href={PHONE_LINK} className="hover:text-brand-accent transition-colors whitespace-nowrap">
                     {PHONE_DISPLAY}
+                  </a>
+                </p>
+                <p>
+                  <span className="text-brand-text-secondary/40 mr-1">E-mail :</span>
+                  <a href={`mailto:${EMAIL}`} className="hover:text-brand-accent transition-colors whitespace-nowrap">
+                    {EMAIL}
                   </a>
                 </p>
               </div>

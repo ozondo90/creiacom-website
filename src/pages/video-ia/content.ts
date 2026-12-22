@@ -81,7 +81,8 @@ export const HERO = {
 
 // --- 3. Testimonials ---------------------------------------------------------
 // Hidden while empty. Add the texts validated by each client:
-// { text: '…', name: 'Prénom Nom', company: 'Resto Bar Chez Grand P' }
+// { text: '…', name: '', company: 'Resto Bar Chez Grand P' }
+// Cards show the company name only, without first names (decision of CRéiACOM).
 
 export interface Testimonial {
   text: string;

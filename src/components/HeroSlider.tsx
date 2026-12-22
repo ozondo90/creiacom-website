@@ -4,6 +4,7 @@ import { gsap } from 'gsap';
 import { MessageCircle, ArrowRight } from 'lucide-react';
 import { BrandButton } from './BrandButton';
 import { PROJECT_LINK } from '../shared/contact';
+import { cld } from '../shared/cloudinary';
 
 const CLD = 'https://res.cloudinary.com/dh9lweo5j/image/upload';
 
@@ -233,10 +234,13 @@ export const HeroSlider = () => {
       };
 
       const loadTextures = async () => {
+        // Image width adapted to the screen (cahier vidéo 6.4): phones get a lighter file.
+        const screenWidth = window.innerWidth * Math.min(window.devicePixelRatio || 1, 2);
+        const heroWidth = screenWidth <= 1080 ? 1080 : screenWidth <= 1920 ? 1920 : 2560;
         for (let i = 0; i < HERO_IMAGES.length; i++) {
           const texture = await new Promise<THREE.Texture>((resolve) => {
             loader.load(
-              HERO_IMAGES[i],
+              cld(HERO_IMAGES[i], heroWidth),
               (tex) => resolve(tex),
               undefined,
               () => {

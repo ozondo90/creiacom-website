@@ -28,6 +28,7 @@ import { BrandButton } from '../../components/BrandButton';
 import { FAQItem } from '../../components/FAQItem';
 import { CompanyWorkBand } from '../../components/CompanyWorkBand';
 import { Footer } from '../../components/Footer';
+import { cldSrcSet } from '../../shared/cloudinary';
 import {
   whatsappLink,
   DEFAULT_MESSAGE,
@@ -322,6 +323,8 @@ const Hero = ({ onPlay }: { onPlay: (v: VideoItem) => void }) => (
         >
           <img
             src={SHOWREEL.poster}
+            srcSet={cldSrcSet(SHOWREEL.poster)}
+            sizes="(min-width: 1024px) 50vw, 100vw"
             alt={demoAlt(SHOWREEL)}
             className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
             referrerPolicy="no-referrer"
@@ -358,8 +361,7 @@ const Testimonials = () => {
                     {t.company.charAt(0).toUpperCase()}
                   </div>
                   <div>
-                    <span className="block text-brand-primary font-sans font-medium text-[15px]">{t.name}</span>
-                    <span className="block font-sans text-[14px] text-brand-primary/70">{t.company}</span>
+                    <span className="block text-brand-primary font-sans font-medium text-[15px]">{t.company}</span>
                   </div>
                 </figcaption>
               </figure>
@@ -422,6 +424,8 @@ const Demos = ({ onPlay }: { onPlay: (v: VideoItem) => void }) => {
                 <div className="relative aspect-[4/3] rounded-[14px] overflow-hidden bg-white border border-[#E8E8E8] mb-5 shadow-sm">
                   <img
                     src={demo.poster}
+                    srcSet={cldSrcSet(demo.poster)}
+                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                     alt={demoAlt(demo)}
                     loading="lazy"
                     className="w-full h-full object-cover transition-all duration-700 group-hover:scale-105"
