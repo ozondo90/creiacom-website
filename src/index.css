@@ -308,8 +308,7 @@ body {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  /* room for the fixed navbar on top and the image caption at the bottom */
-  padding: 6rem 1.25rem 3.5rem;
+  padding: 2rem;
   text-align: center;
 }
 

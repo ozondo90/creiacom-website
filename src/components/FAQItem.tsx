@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { ChevronDown } from 'lucide-react';
 
 interface FAQItemProps {
-  item: { question: string; answer: React.ReactNode };
+  item: { question: string; answer: string };
   isOpen: boolean;
   onToggle: () => void;
 }
@@ -20,7 +20,6 @@ export const FAQItem: React.FC<FAQItemProps> = ({
     `}>
       <button 
         onClick={onToggle}
-        aria-expanded={isOpen}
         className="w-full flex items-center justify-between p-5 sm:px-6 text-left group"
       >
         <span className={`flex-1 pr-6 text-[15px] sm:text-[16px] font-sans font-medium transition-colors duration-300 ${isOpen ? 'text-brand-accent' : 'text-brand-primary'}`}>
@@ -44,7 +43,7 @@ export const FAQItem: React.FC<FAQItemProps> = ({
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
             className="overflow-hidden"
           >
-            <div className="p-6 sm:px-8 pt-0 pb-8 text-brand-primary/75 font-sans font-light leading-relaxed text-[16px]">
+            <div className="p-6 sm:px-8 pt-0 pb-8 text-brand-primary/60 font-sans font-light leading-relaxed text-[14px]">
               {item.answer}
             </div>
           </motion.div>

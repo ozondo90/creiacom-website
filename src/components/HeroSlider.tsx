@@ -1,26 +1,47 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { gsap } from 'gsap';
-import { motion, AnimatePresence } from 'motion/react';
-import { MessageCircle, ArrowRight } from 'lucide-react';
-import { BrandButton } from './BrandButton';
-import { PROJECT_LINK, VIDEO_PAGE } from '../shared/site';
+import { SplitText } from 'gsap/SplitText';
+
+gsap.registerPlugin(SplitText);
 
 interface Slide {
-  /** Short line shown under the hero while this image is on screen. */
-  caption: string;
+  title: string;
+  description: string;
   image: string;
 }
 
-const CLD = 'https://res.cloudinary.com/dh9lweo5j/image/upload';
-
 const HERO_SLIDES: Slide[] = [
-  { caption: 'Assez calme pour écouter et comprendre.', image: `${CLD}/v1797844570/hero-portrait-original-4k_dxqbrf.jpg` },
-  { caption: 'Assez redoutable pour faire la différence.', image: `${CLD}/v1797927372/hero-bureau-ordinateur-1920x1080_thob8w.webp` },
-  { caption: 'Identité. Visuel. Tout tient ensemble.', image: `${CLD}/v1797927372/hero-groupe-ordinateur-1920x1080_kxbdik.webp` },
-  { caption: 'Transformer une entreprise en marque vivante.', image: `${CLD}/v1797844569/hero-restobar-2-ordinateur-1920x1080_lmp2hb.webp` },
-  { caption: 'Plus de 6 ans. Zéro compromis.', image: `${CLD}/v1797844570/hero-logos-ordinateur-1920x1080_ks4ghb.webp` },
-  { caption: 'Votre marque mérite d’exister vraiment.', image: `${CLD}/v1797844569/hero-creiacom-ordinateur-1920x1080_jbj12c.webp` },
+  {
+    title: 'Assez Calme Pour Écouter Et Comprendre.',
+    description: 'Accessible, direct, sans costume ni jargon. Exactement comme les marques qui durent — ce qui compte, c\'est ce qu\'il y a dedans.',
+    image: 'https://res.cloudinary.com/dh9lweo5j/image/upload/v1797844570/hero-portrait-original-4k_dxqbrf.jpg'
+  },
+  {
+    title: 'Assez Redoutable Pour Faire La Différence.',
+    description: 'Chaque projet commence par une question : quelle histoire cette marque doit-elle raconter ? Le design vient après. Toujours.',
+    image: 'https://res.cloudinary.com/dh9lweo5j/image/upload/v1797927372/hero-bureau-ordinateur-1920x1080_thob8w.webp'
+  },
+  {
+    title: 'Identité. Visuel. Tout Tient Ensemble.',
+    description: 'Identité visuelle, motion, direction artistique — pas des services séparés. Un seul regard, une seule cohérence, une marque qui s\'impose partout.',
+    image: 'https://res.cloudinary.com/dh9lweo5j/image/upload/v1797927372/hero-groupe-ordinateur-1920x1080_kxbdik.webp'
+  },
+  {
+    title: 'Transformer Une Entreprise En Marque Vivante.',
+    description: 'Une marque mémorable n\'est pas un logo. C\'est une présence, une voix, une émotion que le client reconnaît avant même de lire ton nom.',
+    image: 'https://res.cloudinary.com/dh9lweo5j/image/upload/v1797844569/hero-restobar-2-ordinateur-1920x1080_lmp2hb.webp'
+  },
+  {
+    title: '6 Ans. 100 Marques. Zéro Compromis.',
+    description: "Plus de 100 entreprises ont fait confiance à cette vision. Pas parce qu'il était le moins cher — parce qu'il livrait ce qu'il promettait.",
+    image: 'https://res.cloudinary.com/dh9lweo5j/image/upload/v1797844570/hero-logos-ordinateur-1920x1080_ks4ghb.webp'
+  },
+  {
+    title: "Votre Marque Mérite D'Exister Vraiment.",
+    description: "Si tu sens que ta marque ne te ressemble pas encore, c'est le bon moment. On commence par une conversation.",
+    image: 'https://res.cloudinary.com/dh9lweo5j/image/upload/v1797844569/hero-creiacom-ordinateur-1920x1080_jbj12c.webp'
+  }
 ];
 
 const vertexShader = `
@@ -123,6 +144,7 @@ void main(){
 export const HeroSlider = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasContainerRef = useRef<HTMLDivElement>(null);
+  const slideContentRef = useRef<HTMLDivElement>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
   const currentIndexRef = useRef(0);
   const isTransitioning = useRef(false);
@@ -324,6 +346,124 @@ export const HeroSlider = () => {
     }, 6000);
   };
 
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const descRef = useRef<HTMLDivElement>(null);
+  const titleSplitRef = useRef<any>(null);
+  const descSplitRef = useRef<any>(null);
+
+  const splitTitle = (container: HTMLElement) => {
+    const h1 = container.querySelector('h1');
+    if (!h1) return null;
+    return new (SplitText as any)(h1, { 
+      type: 'lines',
+      linesClass: 'line-mask', // Use masks that give overflow hidden
+    });
+  };
+
+  const splitDescription = (container: HTMLElement) => {
+    const paragraphs = container.querySelectorAll('p');
+    const allLines: HTMLElement[] = [];
+    const allSplits: any[] = [];
+
+    paragraphs.forEach((p) => {
+      const split = new (SplitText as any)(p, {
+        type: 'lines',
+        linesClass: 'line-mask', // Use masks that give overflow hidden
+      });
+      
+      allLines.push(...split.lines);
+      allSplits.push(split);
+    });
+    return { allLines, allSplits };
+  };
+
+  const animateTextIn = (container: HTMLElement) => {
+    const tl = gsap.timeline();
+
+    // Find and show elements
+    const h1 = container.querySelector('h1');
+    const descGroup = container.querySelector('.slide-description > div');
+    
+    if (h1) {
+      (h1 as HTMLElement).style.opacity = '1';
+      (h1 as HTMLElement).style.visibility = 'visible';
+    }
+    if (descGroup) {
+      (descGroup as HTMLElement).style.opacity = '1';
+      (descGroup as HTMLElement).style.visibility = 'visible';
+    }
+
+    // Create splits
+    const titleSplit = splitTitle(container);
+    const { allLines, allSplits } = splitDescription(container);
+    
+    // Cleanup any existing ones before assigning new ones
+    if (titleSplitRef.current) titleSplitRef.current.revert();
+    if (descSplitRef.current) {
+      if (Array.isArray(descSplitRef.current)) descSplitRef.current.forEach((s: any) => s.revert());
+      else descSplitRef.current.revert();
+    }
+
+    titleSplitRef.current = titleSplit;
+    descSplitRef.current = allSplits;
+
+    // Set initial state
+    if (titleSplit) gsap.set(titleSplit.lines, { y: '100%' });
+    gsap.set(allLines, { y: '100%' });
+
+    // Animate in
+    if (titleSplit) {
+      tl.to(titleSplit.lines, {
+        y: '0%',
+        duration: 0.8,
+        stagger: 0.1,
+        ease: 'power3.out',
+      });
+    }
+    
+    tl.to(
+      allLines,
+      {
+        y: '0%',
+        duration: 0.8,
+        stagger: 0.05,
+        ease: 'power3.out',
+      },
+      '-=0.6'
+    );
+
+    return tl;
+  };
+
+  const animateTextOut = (container: HTMLElement) => {
+    const tl = gsap.timeline();
+
+    if (titleSplitRef.current) {
+      tl.to(titleSplitRef.current.lines, {
+        y: '-100%',
+        duration: 0.6,
+        stagger: 0.05,
+        ease: 'power3.inOut',
+      });
+    }
+
+    const lineElements = container.querySelectorAll('.slide-description .line-mask');
+    if (lineElements.length > 0) {
+      tl.to(
+        lineElements,
+        {
+          y: '-100%',
+          duration: 0.6,
+          stagger: 0.02,
+          ease: 'power3.inOut',
+        },
+        0.1
+      );
+    }
+
+    return tl;
+  };
+
   const handleNext = () => {
     if (isTransitioning.current || !materialRef.current) return;
     isTransitioning.current = true;
@@ -352,8 +492,8 @@ export const HeroSlider = () => {
     materialRef.current.uniforms.uImageRes.value.set(texRes.x, texRes.y);
     materialRef.current.uniforms.uProgress.value = 0;
 
-    // 1. Show the caption of the next image
-    setCurrentIndex(nextIndex);
+    // 1. Start text EXIT immediately
+    const textExitTl = slideContentRef.current ? animateTextOut(slideContentRef.current) : gsap.timeline();
 
     // 2. Start ripple with 0.3s delay (runs parallel to text exit)
     let clickUnlocked = false;
@@ -383,6 +523,28 @@ export const HeroSlider = () => {
       }
     });
 
+    // 3. When text EXIT finishes — swap DOM and animate text IN
+    textExitTl.eventCallback('onComplete', () => {
+      // CRITICAL: Hide content immediately BEFORE revert to prevent flicker
+      if (titleRef.current) titleRef.current.style.opacity = '0';
+      if (descRef.current) descRef.current.style.opacity = '0';
+
+      // Revert splits before swapping state
+      if (titleSplitRef.current) {
+        titleSplitRef.current.revert();
+        titleSplitRef.current = null;
+      }
+      if (descSplitRef.current) {
+        if (Array.isArray(descSplitRef.current)) {
+          descSplitRef.current.forEach((s: any) => s.revert());
+        } else {
+          descSplitRef.current.revert();
+        }
+        descSplitRef.current = null;
+      }
+      
+      setCurrentIndex(nextIndex);
+    });
   };
 
   // Auto-play effect
@@ -392,6 +554,48 @@ export const HeroSlider = () => {
       if (autoplayIntervalRef.current) clearInterval(autoplayIntervalRef.current);
     };
   }, []);
+
+  const isFirstMount = useRef(true);
+
+  // Text transition effect
+  useEffect(() => {
+    if (isFirstMount.current) {
+      isFirstMount.current = false;
+      
+      // Intro animation on page load — only after fonts are ready
+      document.fonts.ready.then(() => {
+        if (slideContentRef.current) {
+          animateTextIn(slideContentRef.current);
+        }
+      });
+      
+      return () => {
+        if (titleSplitRef.current) titleSplitRef.current.revert();
+        if (descSplitRef.current) {
+          if (Array.isArray(descSplitRef.current)) {
+            descSplitRef.current.forEach((s: any) => s.revert());
+          } else {
+            descSplitRef.current.revert();
+          }
+        }
+      };
+    }
+
+    if (slideContentRef.current) {
+      animateTextIn(slideContentRef.current);
+    }
+
+    return () => {
+      if (titleSplitRef.current) titleSplitRef.current.revert();
+      if (descSplitRef.current) {
+        if (Array.isArray(descSplitRef.current)) {
+          descSplitRef.current.forEach((s: any) => s.revert());
+        } else {
+          descSplitRef.current.revert();
+        }
+      }
+    };
+  }, [currentIndex]);
 
   return (
     <div 
@@ -408,38 +612,29 @@ export const HeroSlider = () => {
       {/* Noise Overlay */}
       <div className="absolute inset-0 pointer-events-none opacity-10 z-20 mix-blend-overlay bg-[url('https://grainy-gradients.vercel.app/noise.svg')]" />
 
-      {/* Hero content: visible immediately, no entrance animation (cahier) */}
-      <div className="slide-content">
-        <p className="font-mono text-[13px] uppercase tracking-[0.15em] font-bold text-brand-white-warm/85 mb-5">
-          Studio de design · Abomey-Calavi, Bénin
-        </p>
-        <h1 className="font-display font-bold text-[2rem] leading-[1.08] sm:text-5xl lg:text-[4.2vw] lg:leading-[1.02] tracking-[-0.01em] text-white max-w-[18ch] lg:max-w-[22ch] mx-auto">
-          Studio de design et de vidéo publicitaire au Bénin<span className="text-brand-accent">.</span>
-        </h1>
-        <p className="font-sans text-[16px] md:text-[18px] leading-relaxed text-white/85 max-w-[40rem] mx-auto mt-5 mb-8">
-          Logo, identité visuelle, sites web, applications et vidéos publicitaires : nous créons les visuels qui donnent confiance à vos clients et leur donnent envie de vous écrire. Accessibles, directs, sans jargon.
-        </p>
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pointer-events-auto" onClick={(e) => e.stopPropagation()}>
-          <BrandButton label="Discuter de mon projet" variant="accent" size="lg" href={PROJECT_LINK} external icon={MessageCircle} />
-          <BrandButton label="Voir nos vidéos publicitaires" variant="white" size="lg" href={VIDEO_PAGE} icon={ArrowRight} />
+      {/* Slide Content Overlay */}
+      <div ref={slideContentRef} className="slide-content">
+        {/* Headline Container (Centering Anchor) */}
+        <div className="slide-title">
+          <h1 
+            ref={titleRef}
+            className="font-display italic text-4xl md:text-[4.2rem] lg:text-[4.8vw] leading-[0.95] tracking-[0.02em] whitespace-pre-line mx-auto lg:max-w-[60vw]"
+          >
+            {HERO_SLIDES[currentIndex].title}
+          </h1>
+
+          {/* Description - Nested for absolute-relative centering trick */}
+          <div className="slide-description">
+            <div ref={descRef}>
+              <p className="font-sans text-sm md:text-base leading-relaxed tracking-tight lg:font-light opacity-85">
+                {HERO_SLIDES[currentIndex].description}
+              </p>
+            </div>
+          </div>
         </div>
       </div>
 
-      {/* Caption of the current image */}
-      <div className="absolute bottom-6 left-0 right-0 z-30 flex justify-center pointer-events-none px-6" aria-live="off">
-        <AnimatePresence mode="wait">
-          <motion.p
-            key={currentIndex}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.5 }}
-            className="font-display italic text-[15px] md:text-[17px] text-white/85 text-center"
-          >
-            {HERO_SLIDES[currentIndex].caption}
-          </motion.p>
-        </AnimatePresence>
-      </div>
+      {/* Grain / Vapor hints as per current design or just clean? User asked for inspiration from this hero. I'll keep it focused. */}
     </div>
   );
 };

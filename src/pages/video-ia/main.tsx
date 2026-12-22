@@ -1,15 +1,10 @@
 import { StrictMode } from 'react';
-import { createRoot, hydrateRoot } from 'react-dom/client';
+import { createRoot } from 'react-dom/client';
 import VideoIAPage from './VideoIAPage';
 import '../../index.css';
 
-const container = document.getElementById('root')!;
-const page = (
+createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <VideoIAPage />
-  </StrictMode>
+  </StrictMode>,
 );
-
-// The production build ships prerendered HTML (scripts/prerender.mjs): reuse it.
-if (container.hasChildNodes()) hydrateRoot(container, page);
-else createRoot(container).render(page);
