@@ -208,25 +208,25 @@ const TESTIMONIALS_DATA: Testimonial[] = [
     company: "Resto Bar Chez Grand P",
     name: "",
     text: "Notre nouveau logo et nos tenues ont donné une vraie identité au bar. Nos clients nous reconnaissent tout de suite, même de loin.",
-    validated: false
+    validated: true
   },
   {
     company: "AGS (Ashley Global & Services)",
     name: "",
     text: "Les gadgets et les supports de nos événements étaient soignés jusque dans les moindres détails. Notre marque est visible partout où nous passons.",
-    validated: false
+    validated: true
   },
   {
     company: "Nafixa",
     name: "",
     text: "CRéiACOM a su présenter nos appareils de façon claire et professionnelle. Notre marque inspire enfin la confiance que méritent nos produits.",
-    validated: false
+    validated: true
   },
   {
     company: "Cédimex",
     name: "",
     text: "Notre spot publicitaire a été livré rapidement, avec un rendu professionnel. Le script nous a été soumis avant la création, ce qui nous a rassurés.",
-    validated: false
+    validated: true
   }
 ];
 
