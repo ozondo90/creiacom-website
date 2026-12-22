@@ -57,8 +57,8 @@ export const BrandButton = ({
       onClick={onClick}
       className={`
         relative ${fullWidth ? 'flex w-full justify-between items-center' : 'inline-flex items-center'} shadow-xl
-        ${isSmall ? 'gap-2 sm:gap-3 px-4 sm:px-5 py-2 text-[10px] sm:text-[11px]' : isMedium ? 'gap-3 sm:gap-4 px-5 sm:px-6 py-3 text-[11px] sm:text-[12px]' : 'gap-4 sm:gap-5 px-6 sm:px-7 py-4 text-[12px] sm:text-[13px]'}
-        rounded-full font-sans font-bold uppercase tracking-[0.1em] whitespace-nowrap
+        ${isSmall ? 'gap-2 sm:gap-3 px-4 sm:px-5 py-2 text-[13px]' : isMedium ? 'gap-3 sm:gap-4 px-5 sm:px-6 py-3 text-[13px]' : 'gap-4 sm:gap-5 px-6 sm:px-7 py-4 text-[13px] sm:text-[14px]'}
+        rounded-full font-sans font-bold uppercase tracking-[0.08em] text-left leading-tight whitespace-normal sm:whitespace-nowrap
         transition-all duration-300 group
         ${bgClass} ${textClass}
         ${className}
