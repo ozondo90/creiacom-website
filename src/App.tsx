@@ -135,8 +135,8 @@ const SERVICES: Service[] = [
     id: 'video',
     name: 'Vidéo publicitaire',
     number: '01',
-    description: 'Spots publicitaires et vidéos témoignage (UGC) pour vos réseaux sociaux, votre site et vos écrans.',
-    tags: ['Spot publicitaire', 'Vidéo témoignage (UGC)', 'Vidéo de présentation'],
+    description: 'Spots publicitaires et vidéos UGC pour vos réseaux sociaux, votre site et vos écrans.',
+    tags: ['Spot publicitaire', 'Vidéo UGC', 'Vidéo de présentation'],
     images: [
       `${CLD}/v1797844570/hero-portrait-original-4k_dxqbrf.jpg`,
       `${CLD}/v1797927372/hero-groupe-ordinateur-1920x1080_kxbdik.webp`
