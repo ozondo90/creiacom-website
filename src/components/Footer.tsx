@@ -1,8 +1,8 @@
 import { Twitter, Facebook, Instagram, Youtube } from 'lucide-react';
 import { PHONE_DISPLAY, PHONE_LINK, PROJECT_LINK } from '../shared/contact';
 
-// Shared footer (homepage and Vidéo publicitaire page), texts from the
-// "Pied de page" block of the cahier Vidéo publicitaire.
+// Shared footer (homepage and Vidéo Pro IA page), texts from the
+// "Pied de page" block of the cahier Vidéo Pro IA.
 // The e-mail address comes back once CRéiACOM provides it.
 
 const FooterLabel = ({ children }: { children: string }) => (
@@ -77,7 +77,7 @@ export const Footer = () => (
                 href="/video-ia/"
                 className="text-brand-accent hover:text-brand-white-warm transition-colors font-sans text-[16px] w-fit"
               >
-                Vidéo Pro IA
+                Vidéo publicitaire
               </a>
             </nav>
           </div>
