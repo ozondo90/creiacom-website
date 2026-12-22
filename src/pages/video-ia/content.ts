@@ -188,120 +188,75 @@ export const STEPS = {
 };
 
 // --- 8. Pricing --------------------------------------------------------------
-// The deposit (50 %) and the pack savings are calculated on the page from
-// these numbers. Each offer has one or more `variants` (durations): with
-// several, the card shows a duration switch. For packs, `singlePrice` is the
-// price of one video of the same duration, used to show the saving.
+// "Grille tarifaire – Vidéos" supplied by CRéiACOM (22/12/2026): three offers
+// in one grid. The deposit (50 %) and the 2nd format (50 % of the offer) are
+// calculated on the page from these prices.
 
 export interface OfferVariant {
   duration: string;
   price: number;
-  singlePrice?: number;
 }
 
 export interface Offer {
   name: string;
-  tagline: string;
+  description: string;
   badge?: string;
   highlight?: boolean;
   variants: OfferVariant[];
-  features: string[];
-}
-
-export interface OfferCategory {
-  id: string;
-  label: string;
-  description: string;
-  delivery: string;
-  /** Line shown under the cards. */
-  extra?: string;
-  offers: Offer[];
 }
 
 /** Pre-filled message of every order button. */
 export const orderMessage = (offer: Offer, variant: OfferVariant, price: string) =>
-  offer.variants.length === 1
-    ?`Bonjour CRéiACOM, je souhaite commander : ${offer.name} à ${price}.`
-    : `Bonjour CRéiACOM, je souhaite commander : ${offer.name} (${variant.duration}) à ${price}.`;
+  `Bonjour CRéiACOM, je souhaite commander : ${offer.name}, vidéo de ${variant.duration} à ${price}.`;
 
 export const PRICING = {
   label: 'Prix',
   title: 'Combien coûte une vidéo publicitaire ?',
   intro: 'Des prix clairs, sans surprise. Vous payez 50 % pour démarrer, et le solde à la livraison.',
-  categories: [
+  offers: [
     {
-      id: 'spot',
-      label: 'Vidéo publicitaire',
-      description: 'Une publicité montée, rythmée et mise en musique pour présenter votre activité ou une offre.',
-      delivery: 'Prête dès 48 h',
-      extra: 'Aussi disponibles : 45 s à 45 000 F · 90 s à 75 000 F. Demandez-les sur WhatsApp.',
-      offers: [
-        {
-          name: 'Vidéo 20 s',
-          tagline: 'Pour tester',
-          variants: [{ duration: '20 s', price: 20000 }],
-          features: ['Texte animé et musique', 'Idéale pour un statut WhatsApp'],
-        },
-        {
-          name: 'Vidéo 30 s',
-          tagline: 'Pour présenter votre activité',
-          badge: 'Recommandé',
-          highlight: true,
-          variants: [{ duration: '30 s', price: 35000 }],
-          features: ['Voix off en français ou en anglais', 'Musique'],
-        },
-        {
-          name: 'Vidéo 1 min',
-          tagline: 'Pour tout raconter',
-          variants: [{ duration: '1 min', price: 60000 }],
-          features: ['Voix off en français ou en anglais', 'Musique'],
-        },
+      name: 'Offre découverte',
+      description: 'Animation sans voix off.',
+      variants: [{ duration: '20 secondes', price: 20000 }],
+    },
+    {
+      name: 'Offre spot publicitaire',
+      description: 'Motion design, script et voix off inclus.',
+      badge: 'Recommandé',
+      highlight: true,
+      variants: [
+        { duration: '30 secondes', price: 35000 },
+        { duration: '45 secondes', price: 45000 },
+        { duration: '1 minute', price: 60000 },
+        { duration: '90 secondes', price: 75000 },
       ],
     },
     {
-      // À CONFIRMER par CRéiACOM : prix de cet onglet (40 000 F, pack 100 000 F)
-      // et éventuel pack de 3 vidéos. Ne pas modifier sans confirmation.
-      id: 'ugc',
-      label: 'Vidéos témoignage (UGC)',
-      description: 'Une vidéo au style naturel des créateurs de contenu, qui parle de votre produit comme un client le ferait.',
-      delivery: 'Livraison sous 72 h à 5 jours',
-      offers: [
-        {
-          name: 'Vidéo témoignage (UGC)',
-          tagline: 'Une vidéo authentique qui inspire confiance.',
-          variants: [
-            { duration: '30 s', price: 40000 },
-            { duration: '1 min', price: 65000 },
-          ],
-          features: ['Accroche offerte', 'Voix en français ou en anglais'],
-        },
-        {
-          name: 'Pack 3 vidéos témoignage (UGC)',
-          tagline: 'Trois angles pour trouver celui qui convertit.',
-          badge: 'Meilleure économie',
-          highlight: true,
-          variants: [
-            { duration: '30 s', price: 100000, singlePrice: 40000 },
-            { duration: '1 min', price: 170000, singlePrice: 65000 },
-          ],
-          features: ['3 vidéos différentes', '3 accroches offertes', 'Voix en français ou en anglais'],
-        },
+      name: 'Offre vidéo UGC',
+      description: 'Script inclus. Un avatar présente votre produit face caméra, avec sa voix.',
+      variants: [
+        { duration: '30 secondes', price: 60000 },
+        { duration: '45 secondes', price: 75000 },
+        { duration: '1 minute', price: 90000 },
       ],
     },
-  ] as OfferCategory[],
-  included: {
-    title: 'Inclus dans toutes les offres',
+  ] as Offer[],
+  conditions: {
+    title: 'Conditions pour toutes les offres',
     items: [
-      'Script offert et validé par vous',
-      'Format vertical ou horizontal au choix',
-      'Voix en français ou en anglais (dès 30 s)',
-      '1 retouche offerte',
+      'Le script doit être validé par le client avant le début de la production.',
+      'Une retouche est offerte. Chaque retouche supplémentaire coûte 10 000 F.',
+      'Un format est inclus au choix : vertical (9:16) pour TikTok, les Reels et les statuts WhatsApp, ou horizontal (16:9) pour YouTube et Facebook.',
+      'Le 2e format coûte 50 % du prix de l’offre.',
+      'Un acompte de 50 % est payé à la commande. La production commence seulement après ce paiement.',
+      'Un aperçu avec filigrane est envoyé au client pour validation et retouches.',
+      'La vidéo finale, sans filigrane et en haute qualité, est envoyée après le paiement des 50 % restants.',
     ],
   },
+  secondFormatLabel: '2e format',
   depositLabel: 'Démarrer avec',
   depositNote: 'puis le solde à la livraison',
   totalLabel: 'Prix total',
-  savingLabel: 'Économisez',
 };
 
 // --- 9. Guarantees -----------------------------------------------------------
@@ -382,7 +337,7 @@ export const FAQ = {
     {
       question: 'Combien coûte une vidéo publicitaire au Bénin ?',
       answer:
-        'Chez CRéiACOM, une vidéo publicitaire coûte de 20 000 F (20 secondes, texte animé et musique) à 75 000 F (90 secondes avec voix off). Le script est toujours offert.',
+        'Chez CRéiACOM, une vidéo publicitaire coûte de 20 000 F (20 secondes, animation sans voix off) à 75 000 F (90 secondes avec voix off). Une vidéo UGC coûte de 60 000 F à 90 000 F. Le script est toujours inclus.',
     },
     {
       question: 'Quelle durée choisir pour une pub sur Facebook ou WhatsApp ?',
@@ -402,7 +357,7 @@ export const FAQ = {
     {
       question: 'Et si le résultat ne me plaît pas ?',
       answer:
-        'Vous validez le script avant que nous commencions la vidéo. Après la livraison, une retouche est offerte pour ajuster un détail.',
+        'Vous validez le script avant que nous commencions la vidéo. Vous recevez ensuite un aperçu avec filigrane, et une retouche est offerte pour ajuster un détail.',
     },
     {
       question: 'La vidéo va-t-elle avoir l’air artificielle ?',
@@ -415,24 +370,23 @@ export const FAQ = {
         'Pas du tout. Envoyez ce que vous avez, même prises au téléphone. Nous vous conseillons sur les éléments à fournir et nous complétons avec des visuels adaptés.',
     },
     {
-      // À CONFIRMER: definition of the UGC offer.
-      question: 'Quelle différence entre un spot et une vidéo témoignage (UGC) ?',
+      question: 'Quelle différence entre un spot et une vidéo UGC ?',
       answer:
-        'Le spot est une publicité montée avec musique et voix off, idéale pour présenter votre activité ou une offre. La vidéo témoignage (UGC) reprend le style naturel des créateurs de contenu : elle parle de votre produit comme le ferait un client satisfait, ce qui inspire confiance sur les réseaux sociaux.',
+        'Le spot est une publicité en motion design, avec un script et une voix off, idéale pour présenter votre activité ou une offre. Dans la vidéo UGC, un avatar présente votre produit face caméra, avec sa voix ; le script est inclus.',
     },
     {
       question: 'Quels sont les délais de livraison ?',
-      answer: 'Sous 48 à 72 h pour un spot publicitaire, et sous 72 h à 5 jours pour une vidéo témoignage (UGC).',
+      answer: 'Sous 48 à 72 h pour un spot publicitaire, et sous 72 h à 5 jours pour une vidéo UGC.',
     },
     {
       question: 'Combien de retouches sont incluses ?',
       answer:
-        'Une retouche est offerte sur chaque vidéo, après la livraison. Elle couvre les ajustements de texte, de musique, de couleurs ou de rythme. Un nouveau script ou un changement complet de concept fait l’objet d’un nouveau prix, annoncé avant de commencer.',
+        'Une retouche est offerte sur chaque vidéo. Elle couvre les ajustements de texte, de musique, de couleurs ou de rythme. Chaque retouche supplémentaire coûte 10 000 F. Un nouveau script ou un changement complet de concept fait l’objet d’un nouveau prix, annoncé avant de commencer.',
     },
     {
       question: 'Quel format vais-je recevoir ?',
       answer:
-        'Vous choisissez un format à la commande : vertical pour les statuts WhatsApp, TikTok et Reels, ou horizontal pour votre site, YouTube et vos écrans.',
+        'Un format est inclus, au choix : vertical (9:16) pour TikTok, les Reels et les statuts WhatsApp, ou horizontal (16:9) pour YouTube et Facebook. Le 2e format coûte 50 % du prix de l’offre.',
     },
     {
       question: 'Dans quelles langues peut être la voix off ?',
@@ -444,7 +398,7 @@ export const FAQ = {
     },
     {
       question: 'Comment se passe le paiement ?',
-      answer: 'En deux étapes : 50 % pour lancer la création, puis le solde à la livraison.',
+      answer: 'En deux étapes : un acompte de 50 % à la commande, qui lance la production, puis les 50 % restants. Vous recevez la vidéo finale, sans filigrane et en haute qualité, après ce second paiement.',
     },
   ],
 };

@@ -21,7 +21,6 @@ import {
   RefreshCw,
   Wallet,
   Clapperboard,
-  Clock,
   Quote,
   Lightbulb,
 } from 'lucide-react';
@@ -593,8 +592,7 @@ const OfferCard: React.FC<{ offer: Offer }> = ({ offer }) => {
   const variant = offer.variants[variantIndex];
   const dark = !!offer.highlight;
   const deposit = variant.price / 2;
-  const fullPrice = variant.singlePrice ? variant.singlePrice * 3 : null;
-  const saving = fullPrice ? fullPrice - variant.price : null;
+  const secondFormat = variant.price / 2;
   const muted = dark ? 'text-brand-white-warm/75' : 'text-brand-primary/70';
 
   return (
@@ -618,14 +616,16 @@ const OfferCard: React.FC<{ offer: Offer }> = ({ offer }) => {
           </span>
         )}
 
-        <p className={`font-mono text-[13px] uppercase tracking-[0.12em] mb-2 ${dark ? 'text-brand-accent' : 'text-brand-primary/70'}`}>
-          {offer.tagline}
-        </p>
-        <h3 className="text-heading-lg mb-6">{offer.name}</h3>
+        <h3 className="text-heading-lg mb-2">{offer.name}</h3>
+        <p className={`font-sans text-[16px] leading-relaxed mb-6 ${muted}`}>{offer.description}</p>
 
-        {/* Duration switch, only when the offer has several durations */}
-        {offer.variants.length > 1 && (
-          <div className={`inline-flex self-start p-1 rounded-full mb-6 ${dark ? 'bg-brand-white-warm/10' : 'bg-brand-primary/5'}`}>
+        {/* Duration choice, or the single duration of the offer */}
+        {offer.variants.length > 1 ? (
+          <div
+            className={`flex flex-wrap self-start gap-1 p-1 rounded-[20px] mb-6 ${dark ? 'bg-brand-white-warm/10' : 'bg-brand-primary/5'}`}
+            role="group"
+            aria-label="Durée de la vidéo"
+          >
             {offer.variants.map((v, i) => {
               const active = i === variantIndex;
               return (
@@ -634,7 +634,7 @@ const OfferCard: React.FC<{ offer: Offer }> = ({ offer }) => {
                   type="button"
                   onClick={() => setVariantIndex(i)}
                   aria-pressed={active}
-                  className={`relative px-4 py-1.5 rounded-full font-mono text-[13px] uppercase tracking-[0.08em] transition-colors duration-300 ${
+                  className={`relative px-3 py-1.5 rounded-full font-sans font-medium text-[13px] transition-colors duration-300 ${
                     active
                       ? dark
                         ? 'text-brand-primary'
@@ -656,11 +656,13 @@ const OfferCard: React.FC<{ offer: Offer }> = ({ offer }) => {
               );
             })}
           </div>
+        ) : (
+          <p className={`font-sans font-medium text-[15px] mb-6 ${muted}`}>Vidéo de {variant.duration}</p>
         )}
 
         {/* Price */}
         <span className={`font-mono text-[13px] uppercase tracking-[0.12em] ${muted}`}>{PRICING.totalLabel}</span>
-        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mt-2 mb-3">
+        <div className="mt-2 mb-3">
           <AnimatePresence mode="wait">
             <motion.span
               key={variant.price}
@@ -668,29 +670,15 @@ const OfferCard: React.FC<{ offer: Offer }> = ({ offer }) => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.25, ease: EASE }}
-              className="font-display font-extrabold text-[32px] lg:text-[36px] leading-none tracking-[-0.02em]"
+              className="block font-display font-extrabold text-[32px] lg:text-[36px] leading-none tracking-[-0.02em]"
             >
               {formatPrice(variant.price)}
             </motion.span>
           </AnimatePresence>
-          {fullPrice && <span className={`font-sans text-[15px] line-through ${muted}`}>{formatPrice(fullPrice)}</span>}
         </div>
-        {saving && (
-          <div className="mb-6">
-            <span className="inline-block px-3 py-1 rounded-full bg-brand-accent/15 text-brand-accent font-sans font-semibold text-[13px]">
-              {PRICING.savingLabel} {formatPrice(saving)}
-            </span>
-          </div>
-        )}
-
-        <ul className={`space-y-4 mb-8 pt-6 mt-3 border-t border-dashed ${dark ? 'border-brand-white-warm/15' : 'border-brand-primary/10'}`}>
-          {offer.features.map((f) => (
-            <li key={f} className="flex items-start gap-3">
-              <CheckDot dark={dark} />
-              <span className="font-sans text-[16px] leading-relaxed">{f}</span>
-            </li>
-          ))}
-        </ul>
+        <p className={`font-sans text-[15px] mb-8 pb-6 border-b border-dashed ${dark ? 'border-brand-white-warm/15' : 'border-brand-primary/10'} ${muted}`}>
+          {PRICING.secondFormatLabel} : +{formatPrice(secondFormat)}
+        </p>
 
         <div className="mt-auto">
           <OrderButton
@@ -710,104 +698,38 @@ const OfferCard: React.FC<{ offer: Offer }> = ({ offer }) => {
   );
 };
 
-const Pricing = () => {
-  const [activeId, setActiveId] = useState(PRICING.categories[0].id);
-  const category = PRICING.categories.find((c) => c.id === activeId) ?? PRICING.categories[0];
-  const threeCols = category.offers.length >= 3;
+const Pricing = () => (
+  <section id="offres" className="section-padding-fluid bg-[#F7F7F7] scroll-mt-20">
+    <div className="container-fluid">
+      <SectionHeader label={PRICING.label} braces title={PRICING.title} intro={PRICING.intro} />
 
-  return (
-    <section id="offres" className="section-padding-fluid bg-[#F7F7F7] scroll-mt-20">
-      <div className="container-fluid">
-        <SectionHeader label={PRICING.label} braces title={PRICING.title} intro={PRICING.intro} />
-
-        {/* Category tabs */}
-        <div className="flex flex-col items-center text-center mb-14">
-          <div className="inline-flex flex-wrap justify-center p-1.5 rounded-[28px] bg-white border border-brand-primary/10 shadow-sm mb-6" role="tablist">
-            {PRICING.categories.map((c) => {
-              const active = c.id === activeId;
-              return (
-                <button
-                  key={c.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setActiveId(c.id)}
-                  className={`relative px-5 sm:px-7 py-2.5 rounded-full font-sans font-semibold text-[14px] transition-colors duration-300 ${
-                    active ? 'text-brand-white-warm' : 'text-brand-primary/70 hover:text-brand-primary'
-                  }`}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="pricing-tab"
-                      className="absolute inset-0 rounded-full bg-brand-primary"
-                      transition={{ duration: 0.4, ease: EASE }}
-                    />
-                  )}
-                  <span className="relative">{c.label}</span>
-                </button>
-              );
-            })}
-          </div>
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={category.id}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.3, ease: EASE }}
-              className="flex flex-col items-center gap-3"
-            >
-              <p className="text-brand-primary/75 font-sans font-light text-[16px] leading-relaxed max-w-lg">{category.description}</p>
-              <span className="inline-flex items-center gap-2 font-mono text-[13px] uppercase tracking-[0.12em] text-brand-primary/70">
-                <Clock className="w-3.5 h-3.5 text-brand-accent" aria-hidden />
-                {category.delivery}
-              </span>
-            </motion.div>
-          </AnimatePresence>
+      <Reveal>
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-6 items-stretch pt-4">
+          {PRICING.offers.map((offer) => (
+            <OfferCard key={offer.name} offer={offer} />
+          ))}
         </div>
+      </Reveal>
 
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={category.id}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-60px' }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.4, ease: EASE }}
-            className={`grid grid-cols-1 gap-8 lg:gap-6 items-stretch ${
-              threeCols ? 'lg:grid-cols-3' : 'md:grid-cols-2 max-w-4xl mx-auto'
-            }`}
-          >
-            {category.offers.map((offer) => (
-              <OfferCard key={offer.name} offer={offer} />
+      {/* Conditions for every offer */}
+      <Reveal className="mt-14">
+        <div className="border border-dashed border-brand-primary/15 rounded-[24px] p-6 md:p-8 bg-white/60">
+          <h3 className="font-mono text-[13px] uppercase font-bold tracking-[0.15em] text-brand-primary/70 mb-5">
+            {PRICING.conditions.title}
+          </h3>
+          <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-5">
+            {PRICING.conditions.items.map((item) => (
+              <li key={item} className="flex items-start gap-3">
+                <CheckDot />
+                <span className="font-sans text-[16px] leading-relaxed text-brand-primary">{item}</span>
+              </li>
             ))}
-          </motion.div>
-        </AnimatePresence>
-
-        {category.extra && (
-          <p className="text-center font-sans text-[16px] text-brand-primary/75 mt-10">{category.extra}</p>
-        )}
-
-        {/* Included in every offer */}
-        <Reveal className="mt-14">
-          <div className="border border-dashed border-brand-primary/15 rounded-[24px] p-6 md:p-8 bg-white/60">
-            <span className="block font-mono text-[13px] uppercase font-bold tracking-[0.15em] text-brand-primary/70 mb-5">
-              {PRICING.included.title}
-            </span>
-            <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              {PRICING.included.items.map((item) => (
-                <li key={item} className="flex items-start gap-3">
-                  <CheckDot />
-                  <span className="font-sans text-[16px] leading-relaxed text-brand-primary">{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </Reveal>
-      </div>
-    </section>
-  );
-};
+          </ul>
+        </div>
+      </Reveal>
+    </div>
+  </section>
+);
 
 // --- 9. Guarantees -----------------------------------------------------------
 
