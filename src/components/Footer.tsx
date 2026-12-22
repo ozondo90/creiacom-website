@@ -12,7 +12,7 @@ const FooterLabel = ({ children }: { children: string }) => (
 const NAV_LINKS = [
   { label: 'À propos', href: '/#a-propos' },
   { label: 'Services', href: '/#services' },
-  { label: 'Portfolio', href: '/#portfolio' },
+  { label: 'Réalisations', href: '/#realisations' },
   { label: 'Processus', href: '/#processus' },
   { label: 'FAQ', href: '/#faq' },
 ];

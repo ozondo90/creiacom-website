@@ -13,6 +13,15 @@ export const Loader = ({ onComplete }: { onComplete: () => void }) => {
   const [assetsLoaded, setAssetsLoaded] = useState(false);
   const assetsLoadedRef = useRef(false);
 
+  // Cahier accueil: the loading screen lasts 1 second at most on first load,
+  // counted from the start of the page (the CSS animation above hides it too).
+  useEffect(() => {
+    const remaining = Math.max(0, 1300 - performance.now());
+    const timer = setTimeout(() => onComplete(), remaining);
+    return () => clearTimeout(timer);
+    // Runs once, on first load.
+  }, []);
+
   useEffect(() => {
     const handleLoad = () => {
       setAssetsLoaded(true);
@@ -243,6 +252,12 @@ export const Loader = ({ onComplete }: { onComplete: () => void }) => {
           justify-content: center;
           z-index: 9999;
           overflow: hidden;
+          /* Cahier accueil: 1 second at most, even before the JavaScript has loaded */
+          animation: loader-out 0.3s ease-out 1s forwards;
+        }
+
+        @keyframes loader-out {
+          to { opacity: 0; visibility: hidden; pointer-events: none; }
         }
 
         .loader-logo {

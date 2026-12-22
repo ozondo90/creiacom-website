@@ -273,6 +273,15 @@ const TrustBadge = () => {
   );
 };
 
+// Menu of the cahier accueil. "Contact" is the WhatsApp button next to it.
+const NAV_LINKS = [
+  { label: 'Accueil', href: '#accueil' },
+  { label: 'Vidéo publicitaire', href: '/video-ia/' },
+  { label: 'Services', href: '#services' },
+  { label: 'Réalisations', href: '#realisations' },
+  { label: 'FAQ', href: '#faq' },
+];
+
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { scrollY } = useScroll();
@@ -293,27 +302,21 @@ const Navbar = () => {
     >
       <div className="container-custom w-full flex items-center justify-between">
         <div className="w-[180px]">
-          <a href="#" className="font-display font-bold text-[18px] tracking-[0.08em] text-brand-white-warm">
+          <a href="#accueil" className="font-display font-bold text-[18px] tracking-[0.08em] text-brand-white-warm">
             CR{'{'}<span className="text-brand-accent lowercase">éi</span>{'}'}ACOM
           </a>
         </div>
 
         <nav className="hidden lg:flex flex-1 justify-center items-center gap-12">
-          {['Portfolio', 'À propos', 'Services', 'Processus', 'FAQ'].map((item) => (
-            <a 
-              key={item} 
-              href={`#${item.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, '-')}`}
-              className="text-brand-white-warm hover:text-brand-accent transition-colors font-sans text-sm"
+          {NAV_LINKS.map((link) => (
+            <a
+              key={link.label}
+              href={link.href}
+              className={`${link.href === '/video-ia/' ? 'text-brand-accent hover:text-brand-white-warm' : 'text-brand-white-warm hover:text-brand-accent'} transition-colors font-sans text-sm`}
             >
-              {item}
+              {link.label}
             </a>
           ))}
-          <a
-            href="/video-ia/"
-            className="text-brand-accent hover:text-brand-white-warm transition-colors font-sans text-sm"
-          >
-            Vidéo Pro IA
-          </a>
         </nav>
 
         <div className="w-[180px] flex justify-end items-center gap-6">
@@ -340,19 +343,16 @@ const Navbar = () => {
             className="fixed inset-0 bg-brand-primary z-[60] pt-32 px-6"
           >
             <div className="flex flex-col gap-8 text-center">
-              {['Portfolio', 'À propos', 'Services', 'Processus', 'FAQ'].map((item) => (
-                <a 
-                  key={item} 
-                  href={`#${item.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, '-')}`}
-                  className="text-display-md text-brand-white-warm"
+              {NAV_LINKS.map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  className={`text-display-md ${link.href === '/video-ia/' ? 'text-brand-accent' : 'text-brand-white-warm'}`}
                   onClick={() => setIsMenuOpen(false)}
                 >
-                  {item}
+                  {link.label}
                 </a>
               ))}
-              <a href="/video-ia/" className="text-display-md text-brand-accent">
-                Vidéo Pro IA
-              </a>
               <BrandButton label="Contact" variant="accent" className="mt-8 mx-auto" href={PROJECT_LINK} external icon={MessageCircle} onClick={() => setIsMenuOpen(false)} />
             </div>
             <button 
@@ -661,14 +661,14 @@ const ProjectModal = ({ project, isOpen, onClose }: { project: Project | null, i
 
 const Portfolio = ({ onProjectSelect }: { onProjectSelect: (project: Project) => void }) => {
   return (
-    <section id="portfolio" className="section-padding-fluid bg-white">
+    <section id="realisations" className="section-padding-fluid bg-white scroll-mt-24">
       <div className="container-fluid">
         <div className="flex items-end justify-between mb-8 gap-8">
           <div>
             <h2 className="text-display-sm lg:text-display-sm leading-[1] text-brand-primary">Nos chefs-d'œuvre <br /> récents<span className="text-brand-accent">.</span></h2>
           </div>
           <motion.a 
-            href="#portfolio" 
+            href="#realisations" 
             className="hidden md:flex items-center gap-4 group cursor-pointer whitespace-nowrap"
             whileHover={{ x: 5 }}
             transition={{ type: "spring", stiffness: 400, damping: 25 }}
@@ -718,7 +718,7 @@ const Portfolio = ({ onProjectSelect }: { onProjectSelect: (project: Project) =>
         {/* Mobile View All Projects Button */}
         <div className="flex md:hidden justify-center mt-12">
           <motion.a 
-            href="#portfolio" 
+            href="#realisations" 
             className="flex items-center gap-4 group cursor-pointer whitespace-nowrap"
             whileHover={{ x: 5 }}
             transition={{ type: "spring", stiffness: 400, damping: 25 }}
@@ -1356,6 +1356,12 @@ const FinalCTA = () => (
   </section>
 );
 
+const HOME_STATS = [
+  { value: '6+', label: "années d’expérience en design" },
+  { value: '48 h', label: 'pour une vidéo publicitaire' },
+  { value: '100 %', label: 'des scripts vidéo validés par le client avant la création' },
+];
+
 export default function App() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -1367,16 +1373,16 @@ export default function App() {
       </AnimatePresence>
       <Navbar />
       <Hero />
+      <CompanyWorkBand stats={HOME_STATS} />
       <ScrollingStatsBand />
       <FeaturedOffer />
+      <MesSolutions />
       <Portfolio onProjectSelect={(p) => setSelectedProject(p)} />
       <WhyDesignMatters />
-      <MesSolutions />
       <Process />
+      <Testimonials />
       <About />
       <FAQ />
-      <Testimonials />
-      <CompanyWorkBand />
       <FinalCTA />
       <Footer />
       
