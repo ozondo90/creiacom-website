@@ -15,32 +15,32 @@ const HERO_SLIDES: Slide[] = [
   {
     title: 'Assez Calme Pour Écouter Et Comprendre.',
     description: 'Accessible, direct, sans costume ni jargon. Exactement comme les marques qui durent — ce qui compte, c\'est ce qu\'il y a dedans.',
-    image: 'https://res.cloudinary.com/dh9lweo5j/image/upload/v1779132746/ChatGPT_Image_18_mai_2026_20_30_50_tzqu5v.png'
+    image: 'https://res.cloudinary.com/dh9lweo5j/image/upload/v1797844570/hero-portrait-original-4k_dxqbrf.jpg'
   },
   {
     title: 'Assez Redoutable Pour Faire La Différence.',
     description: 'Chaque projet commence par une question : quelle histoire cette marque doit-elle raconter ? Le design vient après. Toujours.',
-    image: 'https://res.cloudinary.com/dh9lweo5j/image/upload/v1779144913/Gemini_Generated_Image_6bt4y86bt4y86bt4_jhfmhl.png'
+    image: 'https://res.cloudinary.com/dh9lweo5j/image/upload/v1797927372/hero-bureau-ordinateur-1920x1080_thob8w.webp'
   },
   {
     title: 'Identité. Visuel. Tout Tient Ensemble.',
     description: 'Identité visuelle, motion, direction artistique — pas des services séparés. Un seul regard, une seule cohérence, une marque qui s\'impose partout.',
-    image: 'https://res.cloudinary.com/dh9lweo5j/image/upload/v1779144919/Gemini_Generated_Image_5c4mrx5c4mrx5c4m_kemkfq.png'
+    image: 'https://res.cloudinary.com/dh9lweo5j/image/upload/v1797927372/hero-groupe-ordinateur-1920x1080_kxbdik.webp'
   },
   {
     title: 'Transformer Une Entreprise En Marque Vivante.',
     description: 'Une marque mémorable n\'est pas un logo. C\'est une présence, une voix, une émotion que le client reconnaît avant même de lire ton nom.',
-    image: 'https://res.cloudinary.com/dh9lweo5j/image/upload/v1779146799/Gemini_Generated_Image_mi0y5bmi0y5bmi0y_wzizci.png'
+    image: 'https://res.cloudinary.com/dh9lweo5j/image/upload/v1797844569/hero-restobar-2-ordinateur-1920x1080_lmp2hb.webp'
   },
   {
     title: '6 Ans. 100 Marques. Zéro Compromis.',
     description: "Plus de 100 entreprises ont fait confiance à cette vision. Pas parce qu'il était le moins cher — parce qu'il livrait ce qu'il promettait.",
-    image: 'https://res.cloudinary.com/dh9lweo5j/image/upload/v1779147559/Gemini_Generated_Image_hs33ywhs33ywhs33_huhydh.png'
+    image: 'https://res.cloudinary.com/dh9lweo5j/image/upload/v1797844570/hero-logos-ordinateur-1920x1080_ks4ghb.webp'
   },
   {
     title: "Votre Marque Mérite D'Exister Vraiment.",
     description: "Si tu sens que ta marque ne te ressemble pas encore, c'est le bon moment. On commence par une conversation.",
-    image: 'https://res.cloudinary.com/dh9lweo5j/image/upload/v1779150518/Gemini_Generated_Image_qoh3vjqoh3vjqoh3_qflkao.png'
+    image: 'https://res.cloudinary.com/dh9lweo5j/image/upload/v1797844569/hero-creiacom-ordinateur-1920x1080_jbj12c.webp'
   }
 ];
 

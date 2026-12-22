@@ -34,23 +34,27 @@ export interface VideoItem {
   video?: string;
 }
 
-const IMG = 'https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets';
+// Cedimex ad spot (16:9). The poster is a frame taken from the video itself
+// by Cloudinary (so_2 = image at 2 seconds), so no separate image is needed.
+const CEDIMEX_VIDEO = 'https://res.cloudinary.com/dh9lweo5j/video/upload/v1797851283/Cedimex_spot_16x9_v5_ldow5k.mp4';
+const CEDIMEX_POSTER = 'https://res.cloudinary.com/dh9lweo5j/video/upload/so_2/v1797851283/Cedimex_spot_16x9_v5_ldow5k.jpg';
 
-// À CONFIRMER: showreel video.
 export const SHOWREEL: VideoItem = {
   title: 'Showreel Vidéo Pro IA',
   sector: 'Showreel',
-  poster: `${IMG}/5162c07d-8a65-4a42-9a8c-c48dbea36297_1600w.jpg`,
+  poster: CEDIMEX_POSTER,
+  video: CEDIMEX_VIDEO,
 };
 
-// À CONFIRMER: real demo videos per sector (posters are temporary images).
+// À CONFIRMER: every example currently plays the Cedimex spot. Replace each
+// `video` (and `poster`) with a real demo for that sector when available.
 export const DEMOS: VideoItem[] = [
-  { title: 'Présentation de restaurant', sector: 'Restaurant', poster: `${IMG}/78877756-9e45-410e-b630-78c3dfb8e94c_1600w.jpg` },
-  { title: 'Rentrée scolaire', sector: 'École', poster: `${IMG}/a6ea5042-fd78-4888-b5e1-47f268a0569b_800w.jpg` },
-  { title: 'Services de nettoyage', sector: 'Services', poster: `${IMG}/0b9d99d1-3705-4b36-932d-25442ce5d666_1600w.jpg` },
-  { title: 'Lancement de collection', sector: 'Boutique', poster: `${IMG}/58880c55-fe51-460d-bc01-e2338d3886cd_1600w.jpg` },
-  { title: 'Soirée événementielle', sector: 'Restaurant', poster: `${IMG}/7dbd394a-8f35-4340-9749-36a461b4da91_1600w.jpg` },
-  { title: 'Nouveau produit en vitrine', sector: 'Boutique', poster: `${IMG}/5c378e91-7649-4364-bbd7-133513a07804_1600w.jpg` },
+  { title: 'Présentation de restaurant', sector: 'Restaurant', poster: CEDIMEX_POSTER, video: CEDIMEX_VIDEO },
+  { title: 'Rentrée scolaire', sector: 'École', poster: CEDIMEX_POSTER, video: CEDIMEX_VIDEO },
+  { title: 'Services de nettoyage', sector: 'Services', poster: CEDIMEX_POSTER, video: CEDIMEX_VIDEO },
+  { title: 'Lancement de collection', sector: 'Boutique', poster: CEDIMEX_POSTER, video: CEDIMEX_VIDEO },
+  { title: 'Soirée événementielle', sector: 'Restaurant', poster: CEDIMEX_POSTER, video: CEDIMEX_VIDEO },
+  { title: 'Nouveau produit en vitrine', sector: 'Boutique', poster: CEDIMEX_POSTER, video: CEDIMEX_VIDEO },
 ];
 
 // --- 1. Hero -----------------------------------------------------------------

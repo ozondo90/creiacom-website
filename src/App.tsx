@@ -58,84 +58,65 @@ interface Project {
 
 // --- Constants ---
 
+const CLD = 'https://res.cloudinary.com/dh9lweo5j/image/upload';
+
+// Each project has one image for now: the "Défi / Solution / Impact" blocks
+// reuse the cover. Add a `gallery` array to show more images in the project sheet.
 const PROJECTS: Project[] = [
   {
     id: 1,
-    title: "Nova Brand Identity",
-    category: "Branding • 2024",
-    image: "https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/78877756-9e45-410e-b630-78c3dfb8e94c_1600w.jpg",
+    title: "Resto Bar Chez Grand P",
+    category: "Identité Visuelle • Branding",
+    image: `${CLD}/v1797844569/hero-restobar-1-ordinateur-1920x1080_eh73qe.webp`,
     discipline: 'branding',
-    description: "Une refonte complète de l'identité visuelle pour Nova, une startup tech axée sur l'intelligence artificielle.",
-    challenge: "Nova s'est retrouvée avec une image de marque fragmentée qui ne reflétait plus son avancée technologique. Ils avaient besoin d'une identité capable de s'adapter à une croissance rapide tout en restant humaine et accessible.",
-    solution: "Nous avons développé un système visuel basé sur la 'clarté dynamique'. Un logo minimaliste couplé à une palette de couleurs vibrantes et une typographie sur mesure qui exprime à la fois la précision technique et l'ouverture d'esprit.",
-    results: "Un déploiement réussi sur tous les points de contact, une augmentation de 40% de la reconnaissance de marque dans le secteur tech et une cohérence visuelle totale pour leurs équipes internes.",
-    client: "Nova AI Systems",
-    date: "Janvier 2024",
-    services: ["Logo Design", "Brand Guidelines", "Social Media Kit", "Stationery", "Motion Design"],
-    gallery: [
-      "https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/a6ea5042-fd78-4888-b5e1-47f268a0569b_800w.jpg",
-      "https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/7dbd394a-8f35-4340-9749-36a461b4da91_1600w.jpg",
-      "https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/5c378e91-7649-4364-bbd7-133513a07804_1600w.jpg",
-      "https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/0b9d99d1-3705-4b36-932d-25442ce5d666_1600w.jpg",
-      "https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/58880c55-fe51-460d-bc01-e2338d3886cd_1600w.jpg"
-    ]
+    description: "Création de l'identité visuelle complète du Resto Bar Chez Grand P, du logo jusqu'aux supports du quotidien.",
+    challenge: "Un restaurant-bar a besoin d'être reconnu au premier regard, dans la rue comme sur les réseaux. Chez Grand P voulait une image chaleureuse, forte et facile à décliner sur tous ses supports.",
+    solution: "Un logo expressif qui évoque la cuisine et la convivialité, porté par un duo noir et orange énergique. L'identité a été pensée dès le départ pour vivre sur le textile, le packaging et la signalétique.",
+    results: "Une marque cohérente sur chaque point de contact : tenues du personnel, tabliers, boîtes à emporter, kiosque et enseignes. Le client retrouve le même univers partout où il croise Chez Grand P.",
+    client: "Resto Bar Chez Grand P",
+    services: ["Logo", "Charte graphique", "Textile", "Packaging", "Signalétique"]
   },
   {
     id: 2,
-    title: "Custom Tech Gears",
-    category: "Gadget Personalisation • 2023",
-    image: "https://lh3.googleusercontent.com/d/1AI7gUGmMrxnLw1JkedYAtAXUWwg2fqyX",
-    discipline: 'gadgets',
-    description: "Création d'une gamme de produits dérivés premium pour une conférence internationale de tech.",
-    challenge: "Comment transformer de simples objets promotionnels en véritables pièces de collection que les participants voudraient garder et utiliser au quotidien ?",
-    solution: "Nous avons sélectionné des matériaux durables et haut de gamme (aluminium brossé, cuir vegan) et appliqué un design minimaliste avec un marquage laser de haute précision.",
-    results: "Un taux de satisfaction record chez les participants, une pérennité de la visibilité de la marque bien après l'événement et une réduction de 30% des déchets par rapport aux éditions précédentes.",
-    client: "TechConf Global",
-    date: "Novembre 2023",
-    services: ["Product Sourcing", "Industrial Design", "Packaging", "Distribution", "Sustainability Consulting"],
-    gallery: [
-      "https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/0b9d99d1-3705-4b36-932d-25442ce5d666_1600w.jpg",
-      "https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/5c378e91-7649-4364-bbd7-133513a07804_1600w.jpg",
-      "https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/7dbd394a-8f35-4340-9749-36a461b4da91_1600w.jpg"
-    ]
+    title: "Nafixa",
+    category: "Identité & Web Design • 2025",
+    image: `${CLD}/v1797851201/brand-identity-nafixa-2025_ywul79.jpg`,
+    discipline: 'branding',
+    description: "Identité visuelle et design de la vitrine en ligne de Nafixa, marque d'appareils de soins personnels.",
+    challenge: "Nafixa propose des appareils de bien-être (pistolets de massage, tondeuses) sur un marché où la confiance se joue en quelques secondes. La marque devait paraître moderne, fiable et accessible.",
+    solution: "Une identité claire et lumineuse, des visuels produits soignés et une page d'accueil qui met chaque appareil en valeur, avec un message simple : le bien-être au quotidien.",
+    results: "Une présentation en ligne professionnelle qui met les produits au premier plan et donne à Nafixa une image à la hauteur de la qualité de ses appareils.",
+    client: "Nafixa",
+    date: "2025",
+    services: ["Identité visuelle", "Web design", "Visuels produits"]
   },
   {
     id: 3,
-    title: "Eco-Luxe Visuals",
-    category: "UGC Video Editing • 2024",
-    image: "https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/5162c07d-8a65-4a42-9a8c-c48dbea36297_1600w.jpg",
-    discipline: 'video',
-    description: "Série de vidéos UGC pour une marque de cosmétiques bio.",
-    challenge: "Le contenu généré par les utilisateurs manquait de polish et ne s'alignait pas avec le positionnement 'Luxe' de la marque tout en devant rester authentique.",
-    solution: "Une post-production soignée incluant une colorimétrie 'argentique moderne', un sound design immersif et des transitions invisibles qui subliment le contenu original sans le dénaturer.",
-    results: "Une augmentation de 250% du temps de visionnage moyen sur TikTok et Instagram, et une conversion directe via les Reels multipliée par trois.",
-    client: "EcoLuxe Cosmetic",
-    date: "Mars 2024",
-    services: ["Video Editing", "Color Grading", "Sound Design", "Motion Graphics", "Content Strategy"],
-    gallery: [
-      "https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/58880c55-fe51-460d-bc01-e2338d3886cd_1600w.jpg",
-      "https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/a6ea5042-fd78-4888-b5e1-47f268a0569b_800w.jpg",
-      "https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/5162c07d-8a65-4a42-9a8c-c48dbea36297_1600w.jpg"
-    ]
+    title: "La GAB",
+    category: "Gadgets Personnalisés • 2025",
+    image: `${CLD}/v1797851209/gadgets-gab-2025_itw9os.jpg`,
+    discipline: 'gadgets',
+    description: "Conception d'une gamme de gadgets personnalisés pour La Générale des Assurances du Bénin.",
+    challenge: "Un assureur doit rester présent dans l'esprit de ses clients et partenaires bien après le rendez-vous. La GAB voulait des objets utiles, qui portent sa marque avec fierté.",
+    solution: "Une gamme complète aux couleurs de la marque, bleu et jaune : carnets, tapis de souris, parapluies, polos, gourdes, casquettes, clés USB et stylos, tous déclinés de façon cohérente.",
+    results: "Des objets que l'on garde et que l'on utilise chaque jour, qui font voyager la marque GAB au bureau, dans la rue et lors des événements.",
+    client: "La Générale des Assurances du Bénin",
+    date: "2025",
+    services: ["Goodies", "Objets publicitaires", "Textile", "Mockups"]
   },
   {
     id: 4,
-    title: "Vertex Systems",
-    category: "Branding • 2023",
-    image: "https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/a6ea5042-fd78-4888-b5e1-47f268a0569b_800w.jpg",
-    discipline: 'branding',
-    description: "Développement d'un système visuel modulaire pour Vertex Systems.",
-    challenge: "Vertex gérait plus de 15 sous-produits sans lien visuel clair, créant une confusion chez leurs clients historiques.",
-    solution: "Nous avons créé une 'architecture de marque atomique' — un noyau commun de formes et de couleurs permettant de différencier les produits tout en affirmant leur appartenance au même écosystème.",
-    results: "Réduction de 50% du temps de création des assets marketing et une clarté de l'offre produit saluée par les investisseurs lors de la dernière levée de fonds.",
-    client: "Vertex Corp",
-    date: "Septembre 2023",
-    services: ["Visual System", "Iconography", "UI Elements", "Marketing Assets", "Brand Audit"],
-    gallery: [
-      "https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/78877756-9e45-410e-b630-78c3dfb8e94c_1600w.jpg",
-      "https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/5c378e91-7649-4364-bbd7-133513a07804_1600w.jpg",
-      "https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/7dbd394a-8f35-4340-9749-36a461b4da91_1600w.jpg"
-    ]
+    title: "AGS Gadgets",
+    category: "Gadgets Personnalisés • 2023",
+    image: `${CLD}/v1797851207/gadgets-ags-2023-v2_qbec5a.jpg`,
+    discipline: 'gadgets',
+    description: "Gadgets et supports événementiels personnalisés pour Ashley Global & Services.",
+    challenge: "AGS avait besoin d'une présence visible et cohérente, aussi bien sur le terrain lors de ses événements qu'au quotidien auprès de ses équipes et partenaires.",
+    solution: "Une déclinaison de la marque sur des supports variés : drapeaux, kakémonos, tente événementielle, tabliers, casquettes, t-shirts, mugs, stylos et sacs, avec un motif graphique commun.",
+    results: "Une marque reconnaissable d'un seul coup d'œil, du stand événementiel jusqu'aux objets du quotidien.",
+    client: "Ashley Global & Services",
+    date: "2023",
+    services: ["Goodies", "Supports événementiels", "Textile", "Objets publicitaires"]
   }
 ];
 
@@ -147,8 +128,8 @@ const SERVICES: Service[] = [
     description: 'Nous concevons des systèmes d\'identité qui ne se contentent pas d\'être beaux. Ils sont construits pour durer et pour refléter l\'essence même de votre vision.',
     tags: ['Logo créa', 'Charte graphique', 'Créa social media', 'Rebranding'],
     images: [
-      'https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/78877756-9e45-410e-b630-78c3dfb8e94c_1600w.jpg',
-      'https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/a6ea5042-fd78-4888-b5e1-47f268a0569b_800w.jpg'
+      'https://res.cloudinary.com/dh9lweo5j/image/upload/v1797844569/hero-restobar-2-ordinateur-1920x1080_lmp2hb.webp',
+      'https://res.cloudinary.com/dh9lweo5j/image/upload/v1797844569/hero-restobar-1-ordinateur-1920x1080_eh73qe.webp'
     ]
   },
   {
@@ -158,8 +139,8 @@ const SERVICES: Service[] = [
     description: 'Transformez des objets du quotidien en ambassadeurs de votre marque. Chaque gadget est pensé comme une pièce de design unique et désirable.',
     tags: ['Design packaging', 'Goodies', 'Objets publicitaires', 'Mockups'],
     images: [
-      'https://lh3.googleusercontent.com/d/1AI7gUGmMrxnLw1JkedYAtAXUWwg2fqyX',
-      'https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/0b9d99d1-3705-4b36-932d-25442ce5d666_1600w.jpg'
+      'https://res.cloudinary.com/dh9lweo5j/image/upload/v1797844569/hero-creiacom-ordinateur-1920x1080_jbj12c.webp',
+      'https://res.cloudinary.com/dh9lweo5j/image/upload/v1797851199/apercu-galerie_b9bg3g.jpg'
     ]
   },
   {
@@ -169,8 +150,8 @@ const SERVICES: Service[] = [
     description: 'Le storytelling qui connecte. Nous créons des vidéos qui retiennent l\'attention et transforment l\'engagement en action concrète.',
     tags: ['Vidéos TikTok', 'Instagram Reels', 'Intégration de sous-titres'],
     images: [
-      'https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/5162c07d-8a65-4a42-9a8c-c48dbea36297_1600w.jpg',
-      'https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/58880c55-fe51-460d-bc01-e2338d3886cd_1600w.jpg'
+      'https://res.cloudinary.com/dh9lweo5j/image/upload/v1797844570/hero-portrait-original-4k_dxqbrf.jpg',
+      'https://res.cloudinary.com/dh9lweo5j/image/upload/v1797927372/hero-groupe-ordinateur-1920x1080_kxbdik.webp'
     ]
   },
   {
@@ -180,8 +161,8 @@ const SERVICES: Service[] = [
     description: 'Création de motifs uniques et designs textiles innovants. De la conception sur-mesure à la production pour vos collections et supports textiles.',
     tags: ['Design t-shirts', 'Création motifs', 'Impression pagne', 'Hoodies'],
     images: [
-      'https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/c52ae567-2856-4299-923c-755d914e66c6_1600w.jpg',
-      'https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/7dbd394a-8f35-4340-9749-36a461b4da91_1600w.jpg'
+      'https://res.cloudinary.com/dh9lweo5j/image/upload/v1797850494/hero-textile-ordinateur-1920x1080_ug8p5u.webp',
+      'https://res.cloudinary.com/dh9lweo5j/image/upload/v1797931579/hero-textile-4panneaux-mobile-1080x1350_ujzb4g.webp'
     ]
   }
 ];
@@ -518,7 +499,7 @@ const ProjectModal = ({ project, isOpen, onClose }: { project: Project | null, i
                         </div>
                         <div>
                           <h4 className="font-mono text-[10px] text-brand-primary/40 uppercase font-bold tracking-widest mb-2">Date</h4>
-                          <p className="font-sans font-medium text-brand-primary">{project.date || "2024"}</p>
+                          <p className="font-sans font-medium text-brand-primary">{project.date || "—"}</p>
                         </div>
                         <div className="col-span-2">
                           <h4 className="font-mono text-[10px] text-brand-primary/40 uppercase font-bold tracking-widest mb-4">Services fournis</h4>
@@ -1150,11 +1131,9 @@ const TestimonialCard = ({ testimonial }: { testimonial: any }) => {
       className="bg-white border-2 border-dashed border-gray-100 rounded-[24px] p-5 flex gap-5 items-start hover:border-brand-accent/30 transition-all duration-300"
     >
       <div className="shrink-0">
-        <img 
-          src={testimonial.avatar} 
-          alt={testimonial.handle} 
-          className="w-14 h-14 rounded-full object-cover border-2 border-white shadow-sm"
-        />
+        <div aria-hidden="true" className="w-14 h-14 rounded-full bg-brand-primary text-brand-accent flex items-center justify-center font-display font-bold text-[20px] uppercase border-2 border-white shadow-sm">
+            {testimonial.handle.replace("@", "").charAt(0)}
+          </div>
       </div>
       <div className="flex flex-col gap-1">
         <span className="text-gray-400 font-sans font-medium text-[14px]">{testimonial.handle}</span>
@@ -1172,23 +1151,19 @@ const Testimonials = () => {
   const testimonialsData = [
     {
       handle: "@mark_locus",
-      text: "Bro who edits your videos? The pacing and cuts are SO clean.",
-      avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=100&h=100"
+      text: "Bro who edits your videos? The pacing and cuts are SO clean."
     },
     {
       handle: "@tonysa",
-      text: "Whoever's editing your videos now... they deserve a raise this was smooth af",
-      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=100&h=100"
+      text: "Whoever's editing your videos now... they deserve a raise this was smooth af"
     },
     {
       handle: "@johnbai",
-      text: "Editing leveled up big time. Timing, cuts, music — everything's just right",
-      avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=100&h=100"
+      text: "Editing leveled up big time. Timing, cuts, music — everything's just right"
     },
     {
       handle: "@creative_mind",
-      text: "CREIACOM transformed our brand identity. The attention to detail is unmatched.",
-      avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=100&h=100"
+      text: "CREIACOM transformed our brand identity. The attention to detail is unmatched."
     }
   ];
 
