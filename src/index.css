@@ -297,10 +297,10 @@ body {
 }
 
 /* Hero Slider content styles */
+/* Hero text: centred on every screen size, over a full-screen image */
 .slide-content {
   position: absolute;
   inset: 0;
-  mix-blend-mode: difference;
   pointer-events: none;
   user-select: none;
   z-index: 20;
@@ -312,34 +312,10 @@ body {
   text-align: center;
 }
 
-@media (min-width: 1024px) {
-  .slide-content {
-    display: block;
-    padding: 0;
-    text-align: left;
-  }
-}
-
 .slide-title {
   color: white;
   width: auto;
   position: relative;
-}
-
-@media (min-width: 1024px) {
-  .slide-title {
-    position: absolute;
-    left: 0;
-    right: 0;
-    width: 100%;
-    top: 50%;
-    transform: translateY(-50%);
-  }
-
-  .slide-title h1 {
-    margin-left: 4vw;
-    width: 40%;
-  }
 }
 
 .slide-description {
@@ -358,16 +334,9 @@ body {
 
 @media (min-width: 1024px) {
   .slide-description {
-    position: absolute;
-    right: 4vw;
-    left: auto;
-    top: 50%;
-    transform: translateY(-50%);
-    width: clamp(200px, 20vw, 300px);
-    min-width: 200px;
-    max-width: none;
-    text-align: left;
-    margin-top: 0;
+    width: 40vw;
+    max-width: 560px;
+    margin-top: 2.5rem;
   }
 }
 

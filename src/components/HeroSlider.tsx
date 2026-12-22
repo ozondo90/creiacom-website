@@ -84,13 +84,9 @@ vec2 getImageUv(vec2 uv, vec2 resolution, vec2 texResolution) {
 void main(){
   vec2 uv = vUv;
 
-  // Bounding box clipping
-  vec2 boxMin = mix(vec2(0.3, 0.225), vec2(0.0, 0.0), uMobile);
-  vec2 boxMax = mix(vec2(0.7, 0.775), vec2(1.0, 1.0), uMobile);
-  
-  if (uv.x < boxMin.x || uv.x > boxMax.x || uv.y < boxMin.y || uv.y > boxMax.y) {
-    discard;
-  }
+  // Full-screen image on every screen size (the box covers the whole canvas)
+  vec2 boxMin = vec2(0.0, 0.0);
+  vec2 boxMax = vec2(1.0, 1.0);
 
   // Remap UV to box space for cover logic
   vec2 boxUv = (uv - boxMin) / (boxMax - boxMin);
@@ -610,6 +606,9 @@ export const HeroSlider = () => {
       {/* Three.js Canvas */}
       <div ref={canvasContainerRef} className="absolute inset-0 z-0" />
 
+      {/* Dark shade so the centred text stays readable over the image */}
+      <div className="absolute inset-0 pointer-events-none z-10 bg-black/40 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.45)_0%,rgba(0,0,0,0.1)_70%)]" />
+
       {/* Noise Overlay */}
       <div className="absolute inset-0 pointer-events-none opacity-10 z-20 mix-blend-overlay bg-[url('https://grainy-gradients.vercel.app/noise.svg')]" />
 
@@ -619,7 +618,7 @@ export const HeroSlider = () => {
         <div className="slide-title">
           <h1 
             ref={titleRef}
-            className="font-display italic text-4xl md:text-[4.2rem] lg:text-[4.8vw] leading-[0.95] tracking-[0.02em] whitespace-pre-line lg:max-w-[40%]"
+            className="font-display italic text-4xl md:text-[4.2rem] lg:text-[4.8vw] leading-[0.95] tracking-[0.02em] whitespace-pre-line mx-auto lg:max-w-[60vw]"
           >
             {HERO_SLIDES[currentIndex].title}
           </h1>
@@ -627,7 +626,7 @@ export const HeroSlider = () => {
           {/* Description - Nested for absolute-relative centering trick */}
           <div className="slide-description">
             <div ref={descRef}>
-              <p className="font-sans text-sm md:text-base leading-relaxed tracking-tight lg:font-light opacity-70">
+              <p className="font-sans text-sm md:text-base leading-relaxed tracking-tight lg:font-light opacity-85">
                 {HERO_SLIDES[currentIndex].description}
               </p>
             </div>
