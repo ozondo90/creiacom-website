@@ -29,7 +29,7 @@ import { BrandButton } from './components/BrandButton';
 import { FAQItem } from './components/FAQItem';
 import { CompanyWorkBand } from './components/CompanyWorkBand';
 import { Footer } from './components/Footer';
-import { PROJECT_LINK } from './shared/contact';
+import { PROJECT_LINK, whatsappLink } from './shared/contact';
 
 // --- Types ---
 
@@ -40,6 +40,7 @@ interface Service {
   description: string;
   tags: string[];
   images: [string, string];
+  cta: { label: string; href: string; external: boolean };
 }
 
 interface Project {
@@ -64,6 +65,9 @@ const CLD = 'https://res.cloudinary.com/dh9lweo5j/image/upload';
 
 // Each project has one image for now: the "Défi / Solution / Impact" blocks
 // reuse the cover. Add a `gallery` array to show more images in the project sheet.
+/** Alt text of the cahier: « [Type de projet] pour [nom du client] » */
+const projectAlt = (p: Project) => `${p.category.split(' · ')[0]} pour ${p.title}`;
+
 const PROJECTS: Project[] = [
   {
     id: 1,
@@ -81,7 +85,7 @@ const PROJECTS: Project[] = [
   {
     id: 2,
     title: "Nafixa",
-    category: "Identité visuelle et web design • 2025",
+    category: "Identité visuelle et web design · 2025",
     image: `${CLD}/v1797851201/brand-identity-nafixa-2025_ywul79.jpg`,
     discipline: 'branding',
     description: "Identité visuelle et design de la vitrine en ligne de Nafixa, marque d'appareils de soins personnels.",
@@ -95,7 +99,7 @@ const PROJECTS: Project[] = [
   {
     id: 3,
     title: "La GAB",
-    category: "Gadgets personnalisés • 2025",
+    category: "Gadgets personnalisés · 2025",
     image: `${CLD}/v1797851209/gadgets-gab-2025_itw9os.jpg`,
     discipline: 'gadgets',
     description: "Conception d'une gamme de gadgets personnalisés pour La Générale des Assurances du Bénin.",
@@ -108,8 +112,8 @@ const PROJECTS: Project[] = [
   },
   {
     id: 4,
-    title: "AGS Gadgets",
-    category: "Gadgets personnalisés • 2023",
+    title: "AGS",
+    category: "Gadgets personnalisés · 2023",
     image: `${CLD}/v1797851207/gadgets-ags-2023-v2_qbec5a.jpg`,
     discipline: 'gadgets',
     description: "Gadgets et supports événementiels personnalisés pour Ashley Global & Services.",
@@ -122,87 +126,128 @@ const PROJECTS: Project[] = [
   }
 ];
 
+/** Pre-filled message of every "Demander un devis" button (cahier accueil). */
+const quoteLink = (service: string) =>
+  whatsappLink(`Bonjour CRéiACOM, je souhaite un devis pour : ${service}.`);
+
 const SERVICES: Service[] = [
   {
-    id: 'branding',
-    name: 'Identité visuelle et image de marque',
+    id: 'video',
+    name: 'Vidéo publicitaire',
     number: '01',
-    description: 'Nous concevons des systèmes d\'identité qui ne se contentent pas d\'être beaux. Ils sont construits pour durer et pour refléter l\'essence même de votre vision.',
+    description: 'Spots publicitaires et vidéos témoignage (UGC) pour vos réseaux sociaux, votre site et vos écrans.',
+    tags: ['Spot publicitaire', 'Vidéo témoignage (UGC)', 'Vidéo de présentation'],
+    images: [
+      `${CLD}/v1797844570/hero-portrait-original-4k_dxqbrf.jpg`,
+      `${CLD}/v1797927372/hero-groupe-ordinateur-1920x1080_kxbdik.webp`
+    ],
+    cta: { label: 'Voir les offres vidéo', href: '/video-ia/', external: false }
+  },
+  {
+    id: 'branding',
+    name: 'Identité visuelle et logo',
+    number: '02',
+    description: 'Nous créons des identités visuelles construites pour durer, qui reflètent ce que votre marque a de plus fort.',
     tags: ['Création de logo', 'Charte graphique', 'Visuels pour réseaux sociaux', 'Refonte de marque'],
     images: [
-      'https://res.cloudinary.com/dh9lweo5j/image/upload/v1797844569/hero-restobar-2-ordinateur-1920x1080_lmp2hb.webp',
-      'https://res.cloudinary.com/dh9lweo5j/image/upload/v1797844569/hero-restobar-1-ordinateur-1920x1080_eh73qe.webp'
-    ]
+      `${CLD}/v1797844569/hero-restobar-2-ordinateur-1920x1080_lmp2hb.webp`,
+      `${CLD}/v1797844569/hero-restobar-1-ordinateur-1920x1080_eh73qe.webp`
+    ],
+    cta: { label: 'Demander un devis', href: quoteLink('Identité visuelle et logo'), external: true }
+  },
+  {
+    id: 'web',
+    name: 'Sites web et applications',
+    number: '03',
+    description: 'Des sites web et des applications à l’image de votre marque, pensés d’abord pour vos clients sur téléphone.',
+    tags: ['Site web', 'Application', 'Vidéo de présentation de votre site ou de votre application'],
+    images: [
+      `${CLD}/v1797851201/brand-identity-nafixa-2025_ywul79.jpg`,
+      `${CLD}/v1797927372/hero-bureau-ordinateur-1920x1080_thob8w.webp`
+    ],
+    cta: { label: 'Demander un devis', href: quoteLink('Sites web et applications'), external: true }
   },
   {
     id: 'gadgets',
-    name: 'Gadgets premium personnalisés',
-    number: '02',
-    description: 'Transformez des objets du quotidien en ambassadeurs de votre marque. Chaque gadget est pensé comme une pièce de design unique et désirable.',
-    tags: ['Design d\'emballage', 'Objets promotionnels', 'Objets publicitaires', 'Maquettes'],
-    images: [
-      'https://res.cloudinary.com/dh9lweo5j/image/upload/v1797844569/hero-creiacom-ordinateur-1920x1080_jbj12c.webp',
-      'https://res.cloudinary.com/dh9lweo5j/image/upload/v1797851199/apercu-galerie_b9bg3g.jpg'
-    ]
-  },
-  {
-    id: 'ugc',
-    name: 'Contenu UGC à fort impact',
-    number: '03',
-    description: 'Des histoires qui connectent. Nous créons des vidéos qui retiennent l\'attention et transforment l\'engagement en action concrète.',
-    tags: ['Vidéos TikTok', 'Instagram Reels', 'Sous-titrage'],
-    images: [
-      'https://res.cloudinary.com/dh9lweo5j/image/upload/v1797844570/hero-portrait-original-4k_dxqbrf.jpg',
-      'https://res.cloudinary.com/dh9lweo5j/image/upload/v1797927372/hero-groupe-ordinateur-1920x1080_kxbdik.webp'
-    ]
-  },
-  {
-    id: 'textile-design',
-    name: 'Conception textile',
+    name: 'Gadgets personnalisés',
     number: '04',
-    description: 'Création de motifs uniques et designs textiles innovants. De la conception sur-mesure à la production pour vos collections et supports textiles.',
-    tags: ['Création de t-shirts', 'Création de motifs', 'Impression sur pagne', 'Sweats à capuche'],
+    description: 'Des objets à votre image que vos clients gardent et utilisent, même en petite quantité.',
+    tags: [],
     images: [
-      'https://res.cloudinary.com/dh9lweo5j/image/upload/v1797850494/hero-textile-ordinateur-1920x1080_ug8p5u.webp',
-      'https://res.cloudinary.com/dh9lweo5j/image/upload/v1797931579/hero-textile-4panneaux-mobile-1080x1350_ujzb4g.webp'
-    ]
+      `${CLD}/v1797844569/hero-creiacom-ordinateur-1920x1080_jbj12c.webp`,
+      `${CLD}/v1797851199/apercu-galerie_b9bg3g.jpg`
+    ],
+    cta: { label: 'Demander un devis', href: quoteLink('Gadgets personnalisés'), external: true }
+  },
+  {
+    id: 'textile',
+    name: 'Textile personnalisé',
+    number: '05',
+    description: 'Tenues et textiles aux couleurs de votre marque, pour votre équipe et vos événements.',
+    tags: [],
+    images: [
+      `${CLD}/v1797850494/hero-textile-ordinateur-1920x1080_ug8p5u.webp`,
+      `${CLD}/v1797931579/hero-textile-4panneaux-mobile-1080x1350_ujzb4g.webp`
+    ],
+    cta: { label: 'Demander un devis', href: quoteLink('Textile personnalisé'), external: true }
   }
 ];
 
-const TESTIMONIALS_DATA = [
+// Testimonials from CRéiACOM's clients, in French. The cahier asks for texts
+// validated by each client: a card is shown only once `validated` is true
+// (and the whole section stays hidden while none is). Add the person's name.
+interface Testimonial {
+  text: string;
+  name: string;
+  company: string;
+  validated: boolean;
+}
+
+const TESTIMONIALS_DATA: Testimonial[] = [
   {
-    handle: "@client_marie",
-    text: "Mon identité visuelle a été livrée en moins de 10 jours. Mes clients me disent systématiquement que mon branding inspire confiance dès le premier coup d'œil.",
-    avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=150&h=150&auto=format&fit=crop"
+    company: "Resto Bar Chez Grand P",
+    name: "",
+    text: "Notre nouveau logo et nos tenues ont donné une vraie identité au bar. Nos clients nous reconnaissent tout de suite, même de loin.",
+    validated: false
   },
   {
-    handle: "@thomas_ugc",
-    text: "La vidéo UGC qu'il a montée pour mon lancement a généré plus d'engagement en 48h que tout ce que j'avais posté en 3 mois.",
-    avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=150&h=150&auto=format&fit=crop"
+    company: "AGS (Ashley Global & Services)",
+    name: "",
+    text: "Les gadgets et les supports de nos événements étaient soignés jusque dans les moindres détails. Notre marque est visible partout où nous passons.",
+    validated: false
   },
   {
-    handle: "@studio_kenza",
-    text: "Les gadgets personnalisés pour mon événement étaient d'une qualité au-delà de mes attentes. Tout le monde voulait savoir où je les avais commandés.",
-    avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=150&h=150&auto=format&fit=crop"
+    company: "Nafixa",
+    name: "",
+    text: "CRéiACOM a su présenter nos appareils de façon claire et professionnelle. Notre marque inspire enfin la confiance que méritent nos produits.",
+    validated: false
   },
   {
-    handle: "@freelance_djo",
-    text: "J'avais peur que mon budget soit trop petit. Résultat : une charte graphique complète, propre et professionnelle qui me démarque vraiment de la concurrence.",
-    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=150&h=150&auto=format&fit=crop"
-  },
-  {
-    handle: "@brand_ines",
-    text: "Il a su capturer exactement l'essence de ma marque sans que j'aie besoin de tout expliquer. Le résultat dépasse ce que j'avais imaginé.",
-    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=150&h=150&auto=format&fit=crop"
-  },
-  {
-    handle: "@content_marc",
-    text: "Depuis la refonte de mon identité visuelle, je n'ai plus à justifier mes tarifs. Les clients arrivent déjà convaincus par ce qu'ils voient en ligne.",
-    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=150&h=150&auto=format&fit=crop"
+    company: "Cédimex",
+    name: "",
+    text: "Notre spot publicitaire a été livré rapidement, avec un rendu professionnel. Le script nous a été soumis avant la création, ce qui nous a rassurés.",
+    validated: false
   }
 ];
 
-const FAQ_ITEMS = [
+const FAQ_ITEMS: { question: string; answer: React.ReactNode }[] = [
+  {
+    question: "Combien coûte une vidéo publicitaire ?",
+    answer: (
+      <>
+        Nos vidéos publicitaires commencent à 20 000 F pour 20 secondes. Le script est offert et vous le validez avant la création. Tous les prix sont sur notre{' '}
+        <a href="/video-ia/" className="text-brand-accent underline underline-offset-2 hover:text-brand-primary">page vidéo publicitaire</a>.
+      </>
+    )
+  },
+  {
+    question: "Créez-vous des sites web et des applications ?",
+    answer: "Oui. Nous concevons des sites web et des applications à l’image de votre marque, avec un design pensé pour le téléphone. Chaque projet fait l’objet d’un devis gratuit sur WhatsApp."
+  },
+  {
+    question: "Où êtes-vous situés ?",
+    answer: "Notre studio est à Abomey-Calavi. Nous travaillons avec des entreprises de tout le Bénin, à distance sur WhatsApp."
+  },
   {
     question: "Comment se passe une collaboration avec vous ?",
     answer: "Nous commençons par une phase de découverte pour comprendre vos besoins, suivie d'une proposition stratégique, du design itératif, et enfin de la livraison finale de vos actifs."
@@ -233,7 +278,7 @@ const FAQ_ITEMS = [
   },
   {
     question: "Comment se passe le paiement ?",
-    answer: "Le paiement s'effectue généralement en deux étapes : un acompte de 50 % au lancement et le solde à la livraison finale des fichiers."
+    answer: "En deux étapes : 50 % d’acompte au lancement, et le solde à la livraison."
   }
 ];
 
@@ -381,8 +426,8 @@ const ScrollingStatsBand = () => {
   const stats = [
     "100+ entreprises nous font confiance",
     "6+ années d'expérience",
-    "+500 clients satisfaits",
-    "+200 projets réalisés",
+    "+200 clients satisfaits",
+    "+500 projets réalisés",
     "Expertise en identité visuelle",
     "Contenu UGC premium",
     "Design impactant",
@@ -455,8 +500,8 @@ const ProjectModal = ({ project, isOpen, onClose }: { project: Project | null, i
                 {/* MODAL HERO SECTION */}
                 <div className="relative w-full min-h-[50vh] md:min-h-[60vh] bg-[#F7F7F7] overflow-hidden flex items-end">
                   <img 
-                    src={project.image} 
-                    alt={project.title} 
+                    src={project.image}
+                    alt={projectAlt(project)}
                     className="absolute inset-0 w-full h-full object-cover" 
                     referrerPolicy="no-referrer" 
                   />
@@ -665,16 +710,16 @@ const Portfolio = ({ onProjectSelect }: { onProjectSelect: (project: Project) =>
       <div className="container-fluid">
         <div className="flex items-end justify-between mb-8 gap-8">
           <div>
-            <h2 className="text-display-sm lg:text-display-sm leading-[1] text-brand-primary">Nos chefs-d'œuvre <br /> récents<span className="text-brand-accent">.</span></h2>
+            <h2 className="text-display-sm lg:text-display-sm leading-[1.1] text-brand-primary max-w-2xl">Nos réalisations pour des marques béninoises<span className="text-brand-accent">.</span></h2>
           </div>
           <motion.a 
-            href="#realisations" 
+            href="/video-ia/"
             className="hidden md:flex items-center gap-4 group cursor-pointer whitespace-nowrap"
             whileHover={{ x: 5 }}
             transition={{ type: "spring", stiffness: 400, damping: 25 }}
           >
             <span className="font-sans font-semibold uppercase tracking-[0.08em] text-[10px] sm:text-[12px] text-brand-primary">
-              Voir tous les projets
+              Voir nos vidéos publicitaires
             </span>
             <div className="w-9 h-9 rounded-full bg-white border border-[#E8E8E8] flex items-center justify-center shadow-sm transition-all duration-300 group-hover:bg-brand-accent group-hover:border-brand-accent text-brand-primary group-hover:text-brand-white-warm">
               <ArrowRight className="w-4 h-4 text-current" />
@@ -695,8 +740,9 @@ const Portfolio = ({ onProjectSelect }: { onProjectSelect: (project: Project) =>
             >
               <div className="relative aspect-[4/3] rounded-[14px] overflow-hidden bg-white border border-[#E8E8E8] mb-6 shadow-sm">
                 <img 
-                  src={project.image} 
-                  alt={project.title} 
+                  src={project.image}
+                  alt={projectAlt(project)}
+                  loading="lazy"
                   className="w-full h-full object-cover transition-all duration-700 group-hover:scale-105"
                   referrerPolicy="no-referrer"
                 />
@@ -718,13 +764,13 @@ const Portfolio = ({ onProjectSelect }: { onProjectSelect: (project: Project) =>
         {/* Mobile View All Projects Button */}
         <div className="flex md:hidden justify-center mt-12">
           <motion.a 
-            href="#realisations" 
+            href="/video-ia/"
             className="flex items-center gap-4 group cursor-pointer whitespace-nowrap"
             whileHover={{ x: 5 }}
             transition={{ type: "spring", stiffness: 400, damping: 25 }}
           >
             <span className="font-sans font-semibold uppercase tracking-[0.08em] text-[10px] sm:text-[12px] text-brand-primary">
-              Voir tous les projets
+              Voir nos vidéos publicitaires
             </span>
             <div className="w-9 h-9 rounded-full bg-white border border-[#E8E8E8] flex items-center justify-center shadow-sm transition-all duration-300 group-hover:bg-brand-accent group-hover:border-brand-accent text-brand-primary group-hover:text-brand-white-warm">
               <ArrowRight className="w-4 h-4 text-current" />
@@ -955,13 +1001,13 @@ const MesSolutions = () => {
         {/* Header Area */}
         <div className="flex flex-col md:flex-row md:items-end justify-between items-start mb-16 gap-12">
           <div className="flex flex-col items-start">
-            <h2 className="text-display-sm lg:text-display-sm text-brand-primary leading-[1.1]">
-              Nos solutions <br /> créatives<span className="text-brand-accent">.</span>
+            <h2 className="text-display-sm lg:text-display-sm text-brand-primary leading-[1.1] max-w-2xl">
+              Nos services de design et de communication visuelle<span className="text-brand-accent">.</span>
             </h2>
           </div>
           <div className="max-w-[440px] md:text-right">
             <p className="text-brand-primary/50 text-[16px] font-sans leading-relaxed">
-              Nous fusionnons stratégie et design pur pour créer des expériences visuelles <br className="hidden xl:block" /> distinctives qui marquent les esprits durablement.
+              Une seule équipe pour l’image de votre marque : du logo au site web, en passant par la vidéo.
             </p>
           </div>
         </div>
@@ -1029,16 +1075,18 @@ const MesSolutions = () => {
                 <div className="grid grid-cols-2 gap-1 overflow-hidden rounded-[32px]">
                   <div className="aspect-[4/5] overflow-hidden">
                     <img 
-                      src={activeService.images[0]} 
-                      alt="" 
+                      src={activeService.images[0]}
+                      alt={`${activeService.name} — réalisation CRéiACOM`}
+                      loading="lazy"
                       className="w-full h-full object-cover grayscale-[0.5] hover:grayscale-0 transition-all duration-700" 
                       referrerPolicy="no-referrer"
                     />
                   </div>
                   <div className="aspect-[4/5] overflow-hidden">
                     <img 
-                      src={activeService.images[1]} 
-                      alt="" 
+                      src={activeService.images[1]}
+                      alt=""
+                      loading="lazy"
                       className="w-full h-full object-cover grayscale-[0.5] hover:grayscale-0 transition-all duration-700" 
                       referrerPolicy="no-referrer"
                     />
@@ -1053,7 +1101,8 @@ const MesSolutions = () => {
                 </div>
 
                 {/* Zone 3 - Tags & Link */}
-                <div className="flex flex-wrap items-center gap-2 pt-2">
+                {activeService.tags.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-2 pt-2">
                   {activeService.tags.map((tag, i) => (
                     <span 
                       key={i}
@@ -1062,6 +1111,19 @@ const MesSolutions = () => {
                       {tag}
                     </span>
                   ))}
+                </div>
+                )}
+
+                {/* Zone 4 - Button of the cahier */}
+                <div className="pt-2">
+                  <BrandButton
+                    label={activeService.cta.label}
+                    variant="primary"
+                    size="md"
+                    href={activeService.cta.href}
+                    external={activeService.cta.external}
+                    icon={activeService.cta.external ? MessageCircle : ArrowRight}
+                  />
                 </div>
               </motion.div>
             </AnimatePresence>
@@ -1088,13 +1150,24 @@ const FAQ = () => {
             </div>
             
             <h2 className="text-display-sm lg:text-display-sm text-brand-primary leading-[1.1] mb-6">
-              Des questions ? <br />
-              Nous avons les réponses<span className="text-brand-accent">.</span>
+              Vos questions sur nos services de design<span className="text-brand-accent">.</span>
             </h2>
             
-            <p className="text-brand-primary/50 text-[16px] leading-relaxed max-w-sm">
+            <p className="text-brand-primary/50 text-[16px] leading-relaxed max-w-sm mb-8">
               Des réponses claires et directes pour vous aider à démarrer votre projet en toute confiance.
             </p>
+
+            {/* Replaces the "Réserver un appel" block (cahier) */}
+            <div>
+              <BrandButton
+                label="Poser une question"
+                variant="primary"
+                size="sm"
+                href={whatsappLink('Bonjour CRéiACOM, j’ai une question sur vos services.')}
+                external
+                icon={MessageCircle}
+              />
+            </div>
           </div>
 
           {/* Right Column — Accordion */}
@@ -1115,134 +1188,50 @@ const FAQ = () => {
   );
 };
 
-const TestimonialCard = ({ testimonial }: { testimonial: any }) => {
+const TestimonialCard = ({ testimonial }: { testimonial: Testimonial }) => {
   return (
-    <div 
+    <figure
       className="bg-white border-2 border-dashed border-gray-100 rounded-[24px] p-5 flex gap-5 items-start hover:border-brand-accent/30 transition-all duration-300"
     >
       <div className="shrink-0">
+        {/* No stock photo: the client's initial (cahier) */}
         <div aria-hidden="true" className="w-14 h-14 rounded-full bg-brand-primary text-brand-accent flex items-center justify-center font-display font-bold text-[20px] uppercase border-2 border-white shadow-sm">
-            {testimonial.handle.replace("@", "").charAt(0)}
-          </div>
+          {testimonial.company.charAt(0)}
+        </div>
       </div>
-      <div className="flex flex-col gap-1">
-        <span className="text-gray-400 font-sans font-medium text-[14px]">{testimonial.handle}</span>
-        <p className="text-brand-primary font-sans font-bold text-[17px] leading-[1.3] tracking-tight">
+      <div className="flex flex-col gap-2">
+        <blockquote className="text-brand-primary font-sans font-bold text-[17px] leading-[1.3] tracking-tight">
           {testimonial.text}
-        </p>
+        </blockquote>
+        <figcaption className="text-gray-500 font-sans font-medium text-[14px]">
+          {[testimonial.name, testimonial.company].filter(Boolean).join(' · ')}
+        </figcaption>
       </div>
-    </div>
+    </figure>
   );
 };
 
 const Testimonials = () => {
-  const containerRef = React.useRef<HTMLElement>(null);
-  
-  const testimonialsData = [
-    {
-      handle: "@mark_locus",
-      text: "Bro who edits your videos? The pacing and cuts are SO clean."
-    },
-    {
-      handle: "@tonysa",
-      text: "Whoever's editing your videos now... they deserve a raise this was smooth af"
-    },
-    {
-      handle: "@johnbai",
-      text: "Editing leveled up big time. Timing, cuts, music — everything's just right"
-    },
-    {
-      handle: "@creative_mind",
-      text: "CREIACOM transformed our brand identity. The attention to detail is unmatched."
-    }
-  ];
+  const testimonials = TESTIMONIALS_DATA.filter((t) => t.validated);
+  // Hidden until at least one testimonial is validated by its client (cahier).
+  if (testimonials.length === 0) return null;
 
   return (
-    <section 
-      ref={containerRef} 
-      id="temoignages" 
-      className="section-padding-fluid bg-white relative overflow-hidden"
-    >
+    <section id="temoignages" className="section-padding-fluid bg-white relative overflow-hidden">
       <div className="container-fluid relative z-10">
-        <div className="grid lg:grid-cols-2 gap-8 items-start">
-          
-          {/* Left Column: CTA Card */}
-          <div className="lg:sticky lg:top-32 order-2 lg:order-1">
+        <h2 className="text-display-sm text-brand-primary mb-12">Ce que nos clients disent de nous<span className="text-brand-accent">.</span></h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {testimonials.map((t, i) => (
             <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
+              key={t.company}
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="bg-[#1A1A1A] rounded-[32px] p-8 md:p-12 text-center relative overflow-hidden shadow-2xl"
+              transition={{ delay: i * 0.1 }}
             >
-              <div className="relative z-10">
-                <div className="w-20 h-20 rounded-full overflow-hidden mb-8 mx-auto border-4 border-white/5">
-                  <img 
-                    src="https://lh3.googleusercontent.com/d/1QnQiOkuFy2TFrHUU88mMPVbqKw2rrSAF" 
-                    alt="Réserver un appel avec CRéiACOM"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                
-                <h3 className="text-heading-md sm:text-display-sm text-white mb-10 leading-tight">
-                  Réserver un appel
-                </h3>
-
-                <div className="space-y-4 mb-10 text-left">
-                  <div className="space-y-2">
-                    <input 
-                      type="text" 
-                      placeholder="Nom complet" 
-                      className="w-full bg-white/5 border border-white/10 rounded-2xl py-3 px-5 sm:py-4 sm:px-6 text-white placeholder:text-white/30 focus:outline-none focus:border-brand-accent transition-colors font-sans text-[14px] sm:text-[15px]" 
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <input 
-                      type="email" 
-                      placeholder="Adresse e-mail" 
-                      className="w-full bg-white/5 border border-white/10 rounded-2xl py-3 px-5 sm:py-4 sm:px-6 text-white placeholder:text-white/30 focus:outline-none focus:border-brand-accent transition-colors font-sans text-[14px] sm:text-[15px]" 
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <textarea 
-                      placeholder="Message" 
-                      rows={3}
-                      className="w-full bg-white/5 border border-white/10 rounded-2xl py-3 px-5 sm:py-4 sm:px-6 text-white placeholder:text-white/30 focus:outline-none focus:border-brand-accent transition-colors font-sans text-[14px] sm:text-[15px] resize-none"
-                    />
-                  </div>
-                </div>
-
-                <BrandButton 
-                  label="Réserver un appel"
-                  variant="white"
-                  size="md"
-                  href={PROJECT_LINK}
-                  external
-                  icon={ArrowUpRight}
-                  className="mt-4 md:mt-2 sm:w-auto sm:inline-flex"
-                  fullWidth={true}
-                />
-              </div>
+              <TestimonialCard testimonial={t} />
             </motion.div>
-          </div>
-
-          {/* Right Column: Testimonial List */}
-          <div className="flex flex-col gap-6 w-full lg:max-w-xl order-1 lg:order-2">
-            <div className="mb-4 text-left">
-              <h2 className="text-display-sm text-brand-primary mt-4">Ce qu'ils disent <br /> de nous<span className="text-brand-accent">.</span></h2>
-            </div>
-            {testimonialsData.map((t, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-              >
-                <TestimonialCard testimonial={t} />
-              </motion.div>
-            ))}
-          </div>
-
+          ))}
         </div>
       </div>
     </section>

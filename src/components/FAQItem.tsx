@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { ChevronDown } from 'lucide-react';
 
 interface FAQItemProps {
-  item: { question: string; answer: string };
+  item: { question: string; answer: React.ReactNode };
   isOpen: boolean;
   onToggle: () => void;
 }

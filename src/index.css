@@ -308,7 +308,8 @@ body {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 2rem;
+  /* room for the fixed navbar above the hero text */
+  padding: 6rem 1.25rem 2rem;
   text-align: center;
 }
 
