@@ -23,7 +23,9 @@ export const VIDEO_STATS = [
 
 // --- Contact -----------------------------------------------------------------
 
-export const DEFAULT_MESSAGE = 'Bonjour CRéiACOM, je souhaite une vidéo de présentation pour mon business.';
+/** Payment link of every order button (« Commander », « Démarrer », « Je veux la même »…). */
+export const PAYMENT_LINK = 'https://link.saspay.me/djdtc_ekzti';
+
 export const IDEA_MESSAGE = 'Bonjour CRéiACOM, je voudrais une idée de vidéo gratuite pour mon activité : ';
 
 // Delivery times, from the client's offer sheet.
@@ -239,10 +241,6 @@ export interface Offer {
   highlight?: boolean;
   variants: OfferVariant[];
 }
-
-/** Pre-filled message of every order button. */
-export const orderMessage = (offer: Offer, variant: OfferVariant, price: string) =>
-  `Bonjour CRéiACOM, je souhaite commander : ${offer.name}, vidéo de ${variant.duration} à ${price}.`;
 
 export const PRICING = {
   label: 'Prix',

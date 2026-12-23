@@ -23,6 +23,7 @@ import {
   Clapperboard,
   Quote,
   Lightbulb,
+  CreditCard,
 } from 'lucide-react';
 import { BrandButton } from '../../components/BrandButton';
 import { FAQItem } from '../../components/FAQItem';
@@ -31,7 +32,7 @@ import { Footer } from '../../components/Footer';
 import { cldSrcSet } from '../../shared/cloudinary';
 import {
   whatsappLink,
-  DEFAULT_MESSAGE,
+  PAYMENT_LINK,
   IDEA_MESSAGE,
   MARKERS,
   SHOWREEL,
@@ -45,7 +46,6 @@ import {
   STEPS,
   COMPARISON,
   PRICING,
-  orderMessage,
   TESTIMONIALS,
   GUARANTEES,
   ABOUT,
@@ -59,7 +59,8 @@ import {
 // Signature ease used across the site
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-const ORDER_LINK = whatsappLink(DEFAULT_MESSAGE);
+// Every order button opens the payment page; WhatsApp stays for questions and ideas.
+const ORDER_LINK = PAYMENT_LINK;
 
 // --- Shared building blocks --------------------------------------------------
 
@@ -144,7 +145,7 @@ const OrderButton = ({
   variant = 'accent',
   fullWidth = false,
   href = ORDER_LINK,
-  icon = MessageCircle,
+  icon = CreditCard,
   className = '',
 }: {
   label?: string;
@@ -692,7 +693,7 @@ const OfferCard: React.FC<{ offer: Offer }> = ({ offer }) => {
             className="!py-3"
             variant={dark ? 'accent' : 'primary'}
             fullWidth
-            href={whatsappLink(orderMessage(offer, variant, formatPrice(variant.price)))}
+            href={PAYMENT_LINK}
           />
           <p className={`text-center font-sans text-[14px] mt-3 ${muted}`}>
             {PRICING.depositNote} ({formatPrice(variant.price - deposit)})
@@ -946,7 +947,7 @@ const FAQSection = () => {
             <Title className="mb-6">{FAQ.title}</Title>
             <p className="text-brand-primary/70 text-[16px] leading-relaxed max-w-sm mb-8">{FAQ.intro}</p>
             <div>
-              <OrderButton variant="primary" size="sm" label={FAQ.cta} href={whatsappLink(FAQ.ctaMessage)} />
+              <OrderButton variant="primary" size="sm" label={FAQ.cta} href={whatsappLink(FAQ.ctaMessage)} icon={MessageCircle} />
             </div>
           </div>
           <div className="flex flex-col gap-4 lg:col-span-7">
