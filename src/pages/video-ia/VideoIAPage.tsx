@@ -362,6 +362,7 @@ const Testimonials = () => {
                   </div>
                   <div>
                     <span className="block text-brand-primary font-sans font-medium text-[15px]">{t.company}</span>
+                    <span className="block font-sans text-[14px] text-brand-primary/70 first-letter:uppercase">{t.activity}</span>
                   </div>
                 </figcaption>
               </figure>

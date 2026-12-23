@@ -75,7 +75,7 @@ export const SHOWREEL: VideoItem = CREIACOM_WEB;
 export const DEMOS: VideoItem[] = [
   video('Spot publicitaire Cédimex', 'Imprimerie', 'Cédimex', 'v1797851283/Cedimex_spot_16x9_v5_ldow5k.mp4'),
   CREIACOM_WEB,
-  video('Spot BecomePro (Content Banger Machine)', 'Création de contenu', 'BecomePro', 'v1797974368/ContentBangerMachine_spot1_16x9_web_khdiwv.mp4'),
+  video('Spot BecomePro (Content Banger Machine)', 'Application SaaS', 'BecomePro', 'v1797974368/ContentBangerMachine_spot1_16x9_web_khdiwv.mp4'),
   video('Spot Resto Bar Chez Grand P', 'Restaurant', 'Resto Bar Chez Grand P', 'v1797974368/ChezGrandP_spot_16x9_web_jewywm.mp4'),
   video('Spot Imprimerie 3D : « On efface tout »', 'Imprimerie', 'Imprimerie 3D', 'v1797974410/Imprimerie_3D_-_Spot_1_On_efface_tout_-_16x9_fslmxm.mp4', 6),
   video('Spot CRéiACOM : vendeuse de pagnes', 'Boutique', 'CRéiACOM', 'v1797974423/CReiACOM_GoogleAds_Video2_16x9_v14_Plus229_kkh9ip.mp4'),
@@ -99,43 +99,44 @@ export const HERO = {
 
 // --- 3. Testimonials ---------------------------------------------------------
 // Hidden while empty. Add the texts validated by each client:
-// { text: '…', name: '', company: 'Resto Bar Chez Grand P' }
-// Cards show the company name only, without first names (decision of CRéiACOM).
+// { text: '…', company: 'Nom de l’entreprise', activity: 'imprimerie' }
 
 export interface Testimonial {
   text: string;
-  name: string;
+  /** Company name: cards show it instead of a first name (decision of CRéiACOM). */
   company: string;
+  /** Activity shown under the company name. */
+  activity: string;
 }
 
+// Texts supplied by CRéiACOM on 23/12/2026, in this order.
 export const TESTIMONIALS = {
   title: 'Ils ont choisi la vidéo publicitaire CRéiACOM',
-  // Resto Bar Chez Grand P and Cédimex: same as on the homepage.
   items: [
     {
-      company: 'Resto Bar Chez Grand P',
-      name: '',
-      text: 'Notre nouveau logo et nos tenues ont donné une vraie identité au bar. Nos clients nous reconnaissent tout de suite, même de loin.',
+      company: "Divine Press",
+      activity: "imprimerie",
+      text: "Notre vidéo présente nos services de façon claire et moderne. Nous la partageons sur nos statuts WhatsApp et elle nous amène de nouvelles demandes.",
     },
     {
-      company: 'Cédimex',
-      name: '',
-      text: 'Notre spot publicitaire a été livré rapidement, avec un rendu professionnel. Le script nous a été soumis avant la création, ce qui nous a rassurés.',
+      company: "Imprimerie 3D",
+      activity: "imprimerie",
+      text: "Nous avons simplement envoyé nos photos et notre logo. En moins de 48 h, nous avions une vidéo professionnelle, sans aucun tournage.",
     },
     {
-      company: 'Divine Press',
-      name: '',
-      text: 'Notre vidéo publicitaire présente nos services d’impression de façon claire et moderne. Nous la partageons sur nos statuts WhatsApp et elle nous amène de nouvelles demandes.',
+      company: "BecomePro",
+      activity: "application SaaS",
+      text: "Le script était bien pensé et la vidéo retient l’attention dès les premières secondes. Exactement ce qu’il nous fallait pour nos réseaux sociaux.",
     },
     {
-      company: 'BecomePro (Content Banger Machine)',
-      name: '',
-      text: 'Le script était bien pensé et la vidéo retient l’attention dès les premières secondes. Exactement ce qu’il nous fallait pour nos réseaux sociaux.',
+      company: "Cédimex",
+      activity: "imprimerie",
+      text: "Spot livré rapidement, avec un rendu professionnel. Le script nous a été soumis avant la création, ce qui nous a rassurés.",
     },
     {
-      company: 'Imprimerie 3D',
-      name: '',
-      text: 'Nous avons simplement envoyé nos photos et notre logo. Quelques jours plus tard, nous avions une vidéo professionnelle, sans aucun tournage.',
+      company: "Chez Grand P",
+      activity: "resto-bar",
+      text: "Notre nouveau logo et nos tenues ont donné une vraie identité au bar. Nos clients nous reconnaissent tout de suite, même de loin.",
     },
   ] as Testimonial[],
 };
