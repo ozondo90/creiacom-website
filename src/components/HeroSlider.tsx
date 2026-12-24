@@ -409,10 +409,9 @@ export const HeroSlider = () => {
 
       {/* Hero content of the cahier: visible immediately, no entrance animation */}
       <div className="slide-content">
-        {/* Fixed small line: the only H1 of the page (for Google) */}
-        <h1 className="font-mono text-[12px] sm:text-[13px] uppercase tracking-[0.15em] font-bold text-brand-white-warm/85 mb-5">
-          Studio de design et de vidéo publicitaire au Bénin
-        </h1>
+        {/* Only H1 of the page: hidden on screen (CRéiACOM, 24/12/2026) but kept
+            for Google and screen readers. */}
+        <h1 className="sr-only">Studio de design et de vidéo publicitaire au Bénin</h1>
 
         {/* Tagline of the image on screen; the box keeps its height so nothing jumps */}
         <div className="relative w-full max-w-[20ch] lg:max-w-[24ch] mx-auto min-h-[2.2em] text-[clamp(1.9rem,1.1rem+3.6vw,4.6rem)]">
