@@ -401,20 +401,21 @@ export const HeroSlider = () => {
       {/* Three.js Canvas */}
       <div ref={canvasContainerRef} className="absolute inset-0 z-0" />
 
-      {/* Dark shade so the centred text stays readable over the image */}
-      <div className="absolute inset-0 pointer-events-none z-10 bg-black/40 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.45)_0%,rgba(0,0,0,0.1)_70%)]" />
+      {/* Shade darker at the bottom, behind the text, and light on top, on the faces */}
+      <div className="absolute inset-0 pointer-events-none z-10 bg-gradient-to-t from-black/80 via-black/30 to-black/10" />
 
       {/* Noise Overlay */}
       <div className="absolute inset-0 pointer-events-none opacity-10 z-20 mix-blend-overlay bg-[url('https://grainy-gradients.vercel.app/noise.svg')]" />
 
       {/* Hero content of the cahier: visible immediately, no entrance animation */}
       <div className="slide-content">
-        {/* Only H1 of the page: hidden on screen (CRéiACOM, 24/12/2026) but kept
-            for Google and screen readers. */}
-        <h1 className="sr-only">Studio de design et de vidéo publicitaire au Bénin</h1>
+        {/* Fixed small line: the only H1 of the page (for Google) */}
+        <h1 className="font-mono text-[11px] sm:text-[13px] uppercase tracking-[0.15em] font-bold text-brand-white-warm/85 mb-4 md:mb-5">
+          Studio de design et de vidéo publicitaire au Bénin
+        </h1>
 
         {/* Tagline of the image on screen; the box keeps its height so nothing jumps */}
-        <div className="relative w-full max-w-[20ch] lg:max-w-[24ch] mx-auto min-h-[2.2em] text-[clamp(1.9rem,1.1rem+3.6vw,4.6rem)]">
+        <div className="relative w-full max-w-[20ch] lg:max-w-[24ch] mx-auto min-h-[2.2em] mb-6 md:mb-8 text-[clamp(1.9rem,1.1rem+3.6vw,4.6rem)]">
           <AnimatePresence mode="wait" initial={false}>
             <motion.p
               key={currentIndex}
@@ -428,13 +429,10 @@ export const HeroSlider = () => {
             </motion.p>
           </AnimatePresence>
         </div>
-        <p className="font-sans text-[16px] md:text-[18px] leading-relaxed opacity-85 max-w-[40rem] mx-auto mt-5 mb-8">
-          Logo, identité visuelle, sites web, applications et vidéos publicitaires : nous créons les visuels qui donnent confiance à vos clients et leur donnent envie de vous écrire. Accessibles, directs, sans jargon.
-        </p>
         {/* Clicks on the buttons must not change the image */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pointer-events-auto" onClick={(e) => e.stopPropagation()}>
-          <BrandButton label="Discuter de mon projet" variant="accent" size="lg" href={PROJECT_LINK} external icon={MessageCircle} />
-          <BrandButton label="Voir nos vidéos publicitaires" variant="white" size="lg" href="/video-ia/" icon={ArrowRight} />
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 md:gap-4 pointer-events-auto" onClick={(e) => e.stopPropagation()}>
+          <BrandButton label="Discuter de mon projet" variant="accent" size="fluid" href={PROJECT_LINK} external icon={MessageCircle} />
+          <BrandButton label="Voir nos vidéos publicitaires" variant="white" size="fluid" href="/video-ia/" icon={ArrowRight} />
         </div>
       </div>
     </div>

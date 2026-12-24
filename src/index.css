@@ -308,10 +308,10 @@ body {
   z-index: 20;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  /* Text in the lower part of the image, so it does not hide the faces */
+  justify-content: flex-end;
   align-items: center;
-  /* room for the fixed navbar above the hero text */
-  padding: 6rem 1.25rem 2rem;
+  padding: 6rem 1.25rem clamp(3rem, 11vh, 7rem);
   text-align: center;
 }
 
