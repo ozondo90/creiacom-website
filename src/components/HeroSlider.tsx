@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { gsap } from 'gsap';
+import { motion, AnimatePresence } from 'motion/react';
 import { MessageCircle, ArrowRight } from 'lucide-react';
 import { BrandButton } from './BrandButton';
 import { PROJECT_LINK } from '../shared/contact';
@@ -8,15 +9,17 @@ import { cld } from '../shared/cloudinary';
 
 const CLD = 'https://res.cloudinary.com/dh9lweo5j/image/upload';
 
-/** Full-screen images of the hero, in order. */
-const HERO_IMAGES: string[] = [
-  `${CLD}/v1797844570/hero-portrait-original-4k_dxqbrf.jpg`,
-  `${CLD}/v1797927372/hero-bureau-ordinateur-1920x1080_thob8w.webp`,
-  `${CLD}/v1797927372/hero-groupe-ordinateur-1920x1080_kxbdik.webp`,
-  `${CLD}/v1797844569/hero-restobar-2-ordinateur-1920x1080_lmp2hb.webp`,
-  `${CLD}/v1797844570/hero-logos-ordinateur-1920x1080_ks4ghb.webp`,
-  `${CLD}/v1797844569/hero-creiacom-ordinateur-1920x1080_jbj12c.webp`,
+/** Full-screen images of the hero, in order, each with its own tagline (CRéiACOM, 24/12/2026). */
+const HERO_SLIDES: { image: string; tagline: string }[] = [
+  { image: `${CLD}/v1797844570/hero-portrait-original-4k_dxqbrf.jpg`, tagline: 'Devenez la marque qu’on remarque.' },
+  { image: `${CLD}/v1797927372/hero-bureau-ordinateur-1920x1080_thob8w.webp`, tagline: 'Vous avez l’idée. Nous lui donnons vie.' },
+  { image: `${CLD}/v1797927372/hero-groupe-ordinateur-1920x1080_kxbdik.webp`, tagline: 'Un seul studio. Tous les talents.' },
+  { image: `${CLD}/v1797844569/hero-restobar-2-ordinateur-1920x1080_lmp2hb.webp`, tagline: 'Reconnu avant même d’être goûté.' },
+  { image: `${CLD}/v1797844570/hero-logos-ordinateur-1920x1080_ks4ghb.webp`, tagline: 'Ils ont leur logo. Et vous ?' },
+  { image: `${CLD}/v1797844569/hero-creiacom-ordinateur-1920x1080_jbj12c.webp`, tagline: 'Sortez votre marque de l’écran.' },
 ];
+
+const HERO_IMAGES = HERO_SLIDES.map((slide) => slide.image);
 
 const vertexShader = `
 varying vec2 vUv;
@@ -119,6 +122,8 @@ export const HeroSlider = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasContainerRef = useRef<HTMLDivElement>(null);
   const currentIndexRef = useRef(0);
+  // Index of the tagline on screen: changes when the next image starts to appear.
+  const [currentIndex, setCurrentIndex] = useState(0);
   const isTransitioning = useRef(false);
 
   // Three.js Refs
@@ -329,6 +334,7 @@ export const HeroSlider = () => {
 
     const oldIndex = currentIndexRef.current;
     const nextIndex = (oldIndex + 1) % HERO_IMAGES.length;
+    setCurrentIndex(nextIndex);
 
     // Helper for resolution
     const getTexRes = (tex: THREE.Texture) => {
@@ -403,12 +409,26 @@ export const HeroSlider = () => {
 
       {/* Hero content of the cahier: visible immediately, no entrance animation */}
       <div className="slide-content">
-        <p className="font-mono text-[12px] uppercase tracking-[0.15em] font-bold text-brand-white-warm/80 mb-5">
-          Studio de design · Abomey-Calavi, Bénin
-        </p>
-        <h1 className="font-display font-bold text-[clamp(1.9rem,1.1rem+3.6vw,4.6rem)] leading-[1.05] tracking-[-0.01em] max-w-[18ch] lg:max-w-[22ch] mx-auto">
-          Studio de design et de vidéo publicitaire au Bénin<span className="text-brand-accent">.</span>
+        {/* Fixed small line: the only H1 of the page (for Google) */}
+        <h1 className="font-mono text-[12px] sm:text-[13px] uppercase tracking-[0.15em] font-bold text-brand-white-warm/85 mb-5">
+          Studio de design et de vidéo publicitaire au Bénin
         </h1>
+
+        {/* Tagline of the image on screen; the box keeps its height so nothing jumps */}
+        <div className="relative w-full max-w-[20ch] lg:max-w-[24ch] mx-auto min-h-[2.2em] text-[clamp(1.9rem,1.1rem+3.6vw,4.6rem)]">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.p
+              key={currentIndex}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -16 }}
+              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              className="font-display font-bold leading-[1.05] tracking-[-0.01em] [text-wrap:balance]"
+            >
+              {HERO_SLIDES[currentIndex].tagline}
+            </motion.p>
+          </AnimatePresence>
+        </div>
         <p className="font-sans text-[16px] md:text-[18px] leading-relaxed opacity-85 max-w-[40rem] mx-auto mt-5 mb-8">
           Logo, identité visuelle, sites web, applications et vidéos publicitaires : nous créons les visuels qui donnent confiance à vos clients et leur donnent envie de vous écrire. Accessibles, directs, sans jargon.
         </p>
