@@ -90,7 +90,7 @@ export const demoAlt = (d: VideoItem) => `Vidéo publicitaire pour ${d.sector.to
 // --- 1. Hero -----------------------------------------------------------------
 
 export const HERO = {
-  label: 'Vidéo publicitaire · Abomey-Calavi, Bénin',
+  label: 'Pour les marques qui veulent vendre plus',
   title: 'Votre vidéo publicitaire prête en 48 h. Sans tournage.',
   subtitle:
     'Restaurants, boutiques, écoles, services : envoyez vos photos et votre logo sur WhatsApp. Un designer écrit le script et crée une vidéo qui donne envie de venir chez vous.',
